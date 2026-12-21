@@ -1,27 +1,10 @@
-# News World (`newsworld.life`) — GitHub Pages Deployment Package
+# News World (`newsworld.life`) — Zero-Subfolder GitHub Pages Package
 
-This archive is pre-configured for **GitHub Pages** with the custom domain **`newsworld.life`**.
+This ZIP is built **100% FLAT (zero subfolders)** so you can upload **ALL files directly from Android Chrome or desktop** straight into GitHub (`github.com/.../upload/main`) without EVER losing an `assets/` or `images/` folder!
 
-## Why the previous site showed only the CEO profile card
-The previous GitHub upload replaced the root `index.html` with a subfolder profile HTML file and missed the `assets/` folder (`/assets/index-Bn9DiJaw.js` and `/assets/index-BxZV5-yF.css` returned `404`).
+## Simple 2-Step Live Launch on `newsworld.life`
+1. Extract this ZIP. Every single file sits directly inside one folder (`index.html`, `404.html`, `CNAME`, `.nojekyll`, `index-Bn9DiJaw.js`, `index-BxZV5-yF.css`, `games-zone.js`, `games-zone.css`, `arcade-racer.js`, `arcade-racer.css`, all 18 game cover JPGs, `news-banner.jpg`, `logo.png`, all ad HTML files, sitemaps, `robots.txt`).
+2. Open your GitHub repository -> **Add file -> Upload files** -> **Select ALL files** -> **Commit changes** to `main`.
+3. Wait 60 seconds and open **`https://newsworld.life/`** — the complete website loads immediately!
 
-## Clean Setup Steps (Custom Domain `newsworld.life`)
-1. **Remove old broken files** in your GitHub repository root (especially the old `index.html` and old `404.html`).
-2. **Extract this ZIP** preserving all folders (`assets/`, `images/`, `icons/`, `data/`, `.github/`).
-   - This package contains **only ONE `index.html`** at the root so it cannot be overwritten by mistake.
-   - Hidden files `.nojekyll` and `.github/workflows/deploy.yml` plus `CNAME` (`newsworld.life`) are included.
-3. **Commit & push** the extracted contents directly to the root of your `main` branch.
-4. In GitHub **Settings -> Pages**:
-   - Under **Build and deployment**, select **Deploy from a branch -> `main` -> `/ (root)`** (or **GitHub Actions**).
-   - Under **Custom domain**, enter **`newsworld.life`**, click **Save**, and enable **Enforce HTTPS**.
-5. Wait 1–2 minutes for GitHub Pages to publish, then hard-refresh `https://newsworld.life/`.
-
-## Included Key Files
-- `index.html` & `404.html` — Full News World SPA with SEO, Schema.org, 40 Live Games & Spin World
-- `CNAME` — `newsworld.life`
-- `.nojekyll` — Prevents GitHub Pages from ignoring asset files
-- `.github/workflows/deploy.yml` — Automated GitHub Actions deployment with integrity checks
-- `assets/` — Compiled JS, CSS, Games Zone engine, and game media
-- `images/` — Cover photos for News World & Games Zone
-- `sitemap.xml`, `games-sitemap.xml`, `news-sitemap.xml`, `rss.xml`, `robots.txt`
-- `ad-*.html`, `adsterra-frame.html`, `adsterra-native.html`, `ads.txt`
+(Note: Make sure GitHub **Settings -> Pages** uses **Branch: `main` / `(root)`** and Custom domain **`newsworld.life`** with **Enforce HTTPS** checked.)
