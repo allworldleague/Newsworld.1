@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
-  <title>ALL NEWS WORLD - Independent Global Journalism & Breaking News</title>
-  <meta name="description" content="ALL NEWS WORLD - Independent international journalism, breaking news, investigative reports, and global editorial analysis. CEO Muhammad Nadeem Faisal">
-  <meta property="og:title" content="ALL NEWS WORLD - Independent Global Journalism & Breaking News">
-  <meta property="og:description" content="ALL NEWS WORLD - Independent international journalism, breaking news, investigative reports, and global editorial analysis. CEO Muhammad Nadeem Faisal">
-  <meta name="news_keywords" content="global news, breaking news, investigative journalism, politics, world updates, international media, syndicated dispatches">
+  <title>News World — Earn Money Online | News, Creators & 40 Games</title>
+  <meta name="description" content="Earn money online on News World by writing, uploading pictures & videos, and playing 40 live games. Platform for journalists, doctors, chefs & tourists.">
+  <meta property="og:title" content="News World — Earn Money Online | News, Creators & 40 Games">
+  <meta property="og:description" content="Earn money online on News World by writing, uploading pictures & videos, and playing 40 live games. Platform for journalists, doctors, chefs & tourists.">
+  <meta name="keywords" content="earn money online, news world, earn money by writing, earn money by uploading pictures, earn money by uploading videos, earn money by playing games, earning platform for journalists, earning platform for social workers, earning platform for doctors, earning platform for chefs, earning platform for tourists, earning platform for teachers, 40 live games, spin world, online earning website, newsworld.life, breaking news, host and member creator platform">
+  <meta name="news_keywords" content="earn money online, news world, earn money by writing, earn money by uploading pictures, earn money by uploading videos, earn money by playing games, earning platform for journalists, earning platform for social workers, earning platform for doctors, earning platform for chefs, earning platform for tourists, earning platform for teachers, 40 live games, spin world, online earning website, newsworld.life, breaking news, host and member creator platform">
   <meta name="author" content="Muhammad Nadeem Faisal">
   <link rel="canonical" href="https://newsworld.life/">
   <!-- Dynamic Canonical Tag & Meta Resolver (Configured for direct domain newsworld.life + /all + /urdu) -->
@@ -43,6 +44,8 @@
           canonical.setAttribute('href', rootOrigin + '/urdu');
         } else if (page === 'news-world') {
           canonical.setAttribute('href', rootOrigin + '/');
+        } else if (page === 'games-zone' && params.get('game')) {
+          canonical.setAttribute('href', rootOrigin + '/?page=games-zone&game=' + encodeURIComponent(params.get('game')));
         } else if (page) {
           canonical.setAttribute('href', base + '/?page=' + encodeURIComponent(page));
         } else if (isAllPath && (!pathname || pathname === '/')) {
@@ -89,12 +92,18 @@
   <meta name="format-detection" content="telephone=no">
 
   <!-- ==============================================================================
-       5. GOOGLE SEARCH CONSOLE & GOOGLE ADSENSE VERIFICATION
+       5. GOOGLE SEARCH CONSOLE & ADVERTISING MONETIZATION
        ============================================================================== -->
+  <link rel="preconnect" href="https://bicea.org" crossorigin>
+  <link rel="dns-prefetch" href="//bicea.org">
+  <link rel="preconnect" href="https://arwf.org" crossorigin>
+  <link rel="dns-prefetch" href="//arwf.org">
+  <link rel="preconnect" href="https://www.highperformanceformat.com" crossorigin>
+  <link rel="dns-prefetch" href="//www.highperformanceformat.com">
   <meta name="google-site-verification" content="0nQSe8uvyleAT0cv0HU7QQpsreg8ZO1pMpbiCPCts3Q">
   <meta name="google-site-verification" content="kMP10RR9i8LJchOeM1g1bH9eSYWOgjFex843r8PAGKQ">
-  <meta name="google-adsense-account" content="ca-pub-7273606592988187">
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7273606592988187" crossorigin="anonymous"></script>
+  <meta name="unity-ads-game-id" content="800541415">
+  <meta name="unity-ads-org-id" content="18968572876448">
 
   <!-- ==============================================================================
        6. APPLE DEVICES & SAFARI NEWS FEED FORMAT
@@ -111,8 +120,8 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="en_GB">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="ALL NEWS WORLD - Independent Global Journalism & Breaking News">
-  <meta property="og:description" content="Independent global news, investigative journalism, verified reports, and live editorial broadcasts. CEO Muhammad Nadeem Faisal">
+  <meta property="og:title" content="News World — Earn Money Online | News, Creators & 40 Games">
+  <meta property="og:description" content="Earn money online on News World by writing, uploading pictures & videos, and playing 40 live games. Platform for journalists, doctors, chefs & tourists.">
   <meta property="og:url" content="https://newsworld.life/">
   <meta property="og:site_name" content="ALL NEWS WORLD">
   <meta property="og:image" content="https://newsworld.life/images/news-banner.jpg">
@@ -128,8 +137,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@newsworld">
   <meta name="twitter:creator" content="@newsworld">
-  <meta name="twitter:title" content="ALL NEWS WORLD - Breaking Global News">
-  <meta name="twitter:description" content="Independent global journalism, verified bureau reports, and live international dispatches. CEO Muhammad Nadeem Faisal">
+  <meta name="twitter:title" content="News World — Earn Money Online | News, Creators & 40 Games">
+  <meta name="twitter:description" content="Earn money online on News World by writing, uploading pictures & videos, and playing 40 live games. Platform for journalists, doctors, chefs & tourists.">
   <meta name="twitter:image" content="https://newsworld.life/images/news-banner.jpg">
 
   <!-- Favicon -->
@@ -140,111 +149,1277 @@
        Conforming to NewsMediaOrganization, Person, WebSite & NewsArticle
        ============================================================================== -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "NewsMediaOrganization",
-        "@id": "https://newsworld.life/#organization",
-        "name": "News World",
-        "alternateName": ["News World International", "NewsWorld Global"],
-        "url": "https://newsworld.life",
-        "logo": {
-          "@type": "ImageObject",
-          "@id": "https://newsworld.life/#logo",
-          "url": "https://newsworld.life/logo.png",
-          "caption": "News World Official Emblem"
-        },
-        "founder": {
-          "@id": "https://newsworld.life/#founder"
-        },
-        "editor": {
-          "@id": "https://newsworld.life/#founder"
-        },
-        "publishingPrinciples": "https://newsworld.life/policy.html",
-        "ethicsPolicy": "https://newsworld.life/policy.html#ethics",
-        "correctionsPolicy": "https://newsworld.life/policy.html#corrections",
-        "diversityPolicy": "https://newsworld.life/policy.html#diversity",
-        "masthead": "https://newsworld.life/policy.html#masthead",
-        "contactPoint": {
-          "@type": "ContactPoint",
-          "telephone": "+92-300-0000000",
-          "contactType": "editorial",
-          "email": "nadeemfaisal@newsworld.life",
-          "availableLanguage": ["English", "Urdu", "Arabic"]
-        },
-        "sameAs": [
-          "https://facebook.com/newsworld",
-          "https://twitter.com/newsworld",
-          "https://linkedin.com/company/newsworld"
-        ]
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "NewsMediaOrganization",
+      "@id": "https://newsworld.life/#organization",
+      "name": "News World",
+      "alternateName": [
+        "ALL NEWS WORLD",
+        "News World International",
+        "NewsWorld Creator & Earning Platform"
+      ],
+      "url": "https://newsworld.life",
+      "logo": {
+        "@type": "ImageObject",
+        "@id": "https://newsworld.life/#logo",
+        "url": "https://newsworld.life/logo.png",
+        "caption": "News World Official Emblem"
       },
-      {
-        "@type": "Person",
-        "@id": "https://newsworld.life/#founder",
-        "name": "Muhammad Nadeem Faisal",
-        "alternateName": ["M. Nadeem Faisal", "Professor Muhammad Nadeem Faisal"],
-        "jobTitle": "CEO & Chief Editor",
-        "worksFor": {
-          "@id": "https://newsworld.life/#organization"
-        },
+      "founder": {
+        "@id": "https://newsworld.life/#founder"
+      },
+      "editor": {
+        "@id": "https://newsworld.life/#founder"
+      },
+      "publishingPrinciples": "https://newsworld.life/policy.html",
+      "ethicsPolicy": "https://newsworld.life/policy.html#ethics",
+      "correctionsPolicy": "https://newsworld.life/policy.html#corrections",
+      "diversityPolicy": "https://newsworld.life/policy.html#diversity",
+      "masthead": "https://newsworld.life/policy.html#masthead",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "editorial",
         "email": "nadeemfaisal@newsworld.life",
-        "url": "https://newsworld.life",
-        "description": "CEO & Chief Editor of News World, overseeing independent investigative journalism, syndication, and global editorial integrity."
-      },
-      {
-        "@type": "WebSite",
-        "@id": "https://newsworld.life/#website",
-        "url": "https://newsworld.life",
-        "name": "News World",
-        "publisher": {
-          "@id": "https://newsworld.life/#organization"
-        },
-        "inLanguage": ["en", "ur", "ar"],
-        "potentialAction": {
-          "@type": "SearchAction",
-          "target": {
-            "@type": "EntryPoint",
-            "urlTemplate": "https://newsworld.life/?q={search_term_string}"
-          },
-          "query-input": "required name=search_term_string"
-        }
-      },
-      {
-        "@type": "NewsArticle",
-        "@id": "https://newsworld.life/#headlineArticle",
-        "isPartOf": {
-          "@id": "https://newsworld.life/#website"
-        },
-        "headline": "News World — Independent Global Digital Newspaper & Live International Broadcast Network",
-        "description": "Breaking international headlines, live verified video dispatches, and multi-language journalism directed by CEO Muhammad Nadeem Faisal.",
-        "mainEntityOfPage": "https://newsworld.life/",
-        "datePublished": "2026-11-04T04:00:00Z",
-        "dateModified": "2026-11-04T06:00:00Z",
-        "inLanguage": "en",
-        "author": {
-          "@id": "https://newsworld.life/#founder"
-        },
-        "publisher": {
-          "@id": "https://newsworld.life/#organization"
-        },
-        "image": "https://newsworld.life/images/news-banner.jpg"
+        "availableLanguage": [
+          "English",
+          "Urdu",
+          "Arabic"
+        ]
       }
-    ]
-  }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://newsworld.life/#founder",
+      "name": "Muhammad Nadeem Faisal",
+      "alternateName": [
+        "M. Nadeem Faisal",
+        "CEO Muhammad Nadeem Faisal"
+      ],
+      "jobTitle": "CEO & Chief Editor",
+      "worksFor": {
+        "@id": "https://newsworld.life/#organization"
+      },
+      "email": "nadeemfaisal@newsworld.life",
+      "url": "https://newsworld.life",
+      "description": "CEO & Chief Editor of News World, leading global independent journalism and the News World online creator earning ecosystem."
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://newsworld.life/#website",
+      "url": "https://newsworld.life",
+      "name": "News World",
+      "description": "Global news and online earning platform to earn money by writing, uploading pictures, uploading videos, and playing 40 live games.",
+      "publisher": {
+        "@id": "https://newsworld.life/#organization"
+      },
+      "inLanguage": [
+        "en",
+        "ur",
+        "ar"
+      ],
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://newsworld.life/?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://newsworld.life/#platform",
+      "name": "News World Online Earning & Creator Platform",
+      "url": "https://newsworld.life/",
+      "applicationCategory": "NewsApplication",
+      "operatingSystem": "Any",
+      "description": "Earn money online by writing articles, uploading pictures, uploading videos, playing 40 live HTML5 games, and spinning Spin World. Built for journalists, social workers, doctors, chefs, tourists, educators, hosts, and members.",
+      "featureList": [
+        "Earn money online by writing news, articles, and columns",
+        "Earn money online by uploading original pictures and photojournalism",
+        "Earn money online by uploading videos, vlogs, and reports",
+        "Earn rewards by playing 40 live browser games and Spin World",
+        "Dedicated earning hubs for journalists, social workers, doctors, chefs, tourists, teachers, business analysts, tech creators, and sports reporters",
+        "Host and Member contributor profile creation"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "publisher": {
+        "@id": "https://newsworld.life/#organization"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://newsworld.life/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How can I earn money online on News World?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Create a free Host or Member profile on News World (newsworld.life), then earn money online by writing news and articles, uploading original pictures, uploading videos, playing 40 live games in Games Zone, and spinning Spin World."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I earn money by writing articles and news reports?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Use Write a Post right on News World to publish breaking stories, columns, reviews, and guides in Editorial World, Business World, Politics World, or any category."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I earn money by uploading pictures and videos?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Photographers, vloggers, travelers, chefs, and reporters can upload original pictures and videos directly to News World posts to build readership and creator earnings."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is News World an earning platform for journalists and social workers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. News World provides dedicated contributor profiles, global press club listings, and live feeds designed for independent journalists, citizen reporters, and social workers."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How can doctors, chefs, and tourists earn money on News World?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Doctors publish health guides on Health World, chefs share recipes and cooking videos on Food World, and tourists share destination guides, hotel reviews, and travel photography on Booking World."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many live games are available in News World Games Zone?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "News World Games Zone features 40 live free HTML5 browser games including racing, cricket, football, 8-ball pool, snooker, ludo, boxing, karate, tactical ops, sudoku, wordle, solitaire, and trivia — each accessible via its own direct link."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://newsworld.life/#pages",
+      "name": "News World Pages & Creator Portals",
+      "numberOfItems": 25,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "News World — Earn Money Online & Global News",
+          "url": "https://newsworld.life/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "All News Live Feed",
+          "url": "https://newsworld.life/?page=all-news"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "News World (Global Edition)",
+          "url": "https://newsworld.life/?page=news-world"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Urdu News World",
+          "url": "https://newsworld.life/?page=urdu-news-world"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "Editorial World — Earn Money by Writing",
+          "url": "https://newsworld.life/?page=editorial"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "Booking World — Platform for Tourists & Travel Creators",
+          "url": "https://newsworld.life/?page=booking-world"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "Health World — Platform for Doctors & Medical Writers",
+          "url": "https://newsworld.life/?page=health-world"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "Food World — Platform for Chefs & Recipe Creators",
+          "url": "https://newsworld.life/?page=food-world"
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "name": "Education World — Platform for Teachers & Students",
+          "url": "https://newsworld.life/?page=education-world"
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "name": "Business World — Live Gold, Oil, Forex & Analysts",
+          "url": "https://newsworld.life/?page=business"
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "name": "Sports World — Live Scores & Sports Journalists",
+          "url": "https://newsworld.life/?page=sports-world"
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "name": "Games Zone — 40 Live Online Games & Spin World",
+          "url": "https://newsworld.life/?page=games-zone"
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "name": "Showbiz World — Cinema, Film & Entertainment Creators",
+          "url": "https://newsworld.life/?page=showbiz-world"
+        },
+        {
+          "@type": "ListItem",
+          "position": 14,
+          "name": "Politics World — Diplomacy & Policy Journalists",
+          "url": "https://newsworld.life/?page=politics"
+        },
+        {
+          "@type": "ListItem",
+          "position": 15,
+          "name": "Science World — Research & Discovery Creators",
+          "url": "https://newsworld.life/?page=science"
+        },
+        {
+          "@type": "ListItem",
+          "position": 16,
+          "name": "Technical World — AI & Tech Reviewers",
+          "url": "https://newsworld.life/?page=tech"
+        },
+        {
+          "@type": "ListItem",
+          "position": 17,
+          "name": "IT World — Software & Cybersecurity Creators",
+          "url": "https://newsworld.life/?page=it-world"
+        },
+        {
+          "@type": "ListItem",
+          "position": 18,
+          "name": "Global World — International & Social Worker Reports",
+          "url": "https://newsworld.life/?page=world"
+        },
+        {
+          "@type": "ListItem",
+          "position": 19,
+          "name": "Global Press Clubs Directory",
+          "url": "https://newsworld.life/?page=press-clubs"
+        },
+        {
+          "@type": "ListItem",
+          "position": 20,
+          "name": "Government Ministries & Gazette",
+          "url": "https://newsworld.life/?page=ministries"
+        },
+        {
+          "@type": "ListItem",
+          "position": 21,
+          "name": "About News World",
+          "url": "https://newsworld.life/?page=about"
+        },
+        {
+          "@type": "ListItem",
+          "position": 22,
+          "name": "Contact & Creator Support",
+          "url": "https://newsworld.life/?page=contact"
+        },
+        {
+          "@type": "ListItem",
+          "position": 23,
+          "name": "Privacy Policy",
+          "url": "https://newsworld.life/?page=privacy"
+        },
+        {
+          "@type": "ListItem",
+          "position": 24,
+          "name": "Terms & Conditions",
+          "url": "https://newsworld.life/?page=terms"
+        },
+        {
+          "@type": "ListItem",
+          "position": 25,
+          "name": "Disclaimer",
+          "url": "https://newsworld.life/?page=disclaimer"
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://newsworld.life/#games",
+      "name": "40 Live Free Online Games — News World Games Zone",
+      "numberOfItems": 40,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "url": "https://newsworld.life/?page=games-zone&game=car-racing",
+          "item": {
+            "@type": "VideoGame",
+            "name": "Formula GT Supercar Racing",
+            "url": "https://newsworld.life/?page=games-zone&game=car-racing",
+            "genre": "Racing & Speed",
+            "description": "High-speed 4-lane night highway sprint with nitro bursts and near-miss streaks.",
+            "gamePlatform": "Web Browser",
+            "playMode": "SinglePlayer",
+            "applicationCategory": "Game",
+            "operatingSystem": "Any",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "image": "https://newsworld.life/images/games/car-racing.jpg"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "url": "https://newsworld.life/?page=games-zone&game=bike-racing",
+          "item": {
+            "@type": "VideoGame",
+            "name": "Super Moto GP Bike Racing",
+            "url": "https://newsworld.life/?page=games-zone&game=bike-racing",
+            "genre": "Racing & Speed",
+            "description": "Lean through expressway traffic on a turbocharged superbike with afterburner boosts.",
+            "gamePlatform": "Web Browser",
+            "playMode": "SinglePlayer",
+            "applicationCategory": "Game",
+            "operatingSystem": "Any",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "image": "https://newsworld.life/images/games/bike-racing.jpg"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "url": "https://newsworld.life/?page=games-zone&game=horse-racing",
+          "item": {
+            "@type": "VideoGame",
+            "name": "Royal Derby Horse Racing",
+            "url": "https://newsworld.life/?page=games-zone&game=horse-racing",
+            "genre": "Racing & Speed",
+            "description": "Pick your thoroughbred, manage sprint stamina, and race 6 galloping horses to a photo finish.",
+            "gamePlatform": "Web Browser",
+            "playMode": "SinglePlayer",
+            "applicationCategory": "Game",
+            "operatingSystem": "Any",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "image": "https://newsworld.life/images/games/horse-racing.jpg"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "url": "https://newsworld.life/?page=games-zone&game=jeep-racing",
+          "item": {
+            "@type": "VideoGame",
+            "name": "4x4 Off-Road Desert Jeep Rally",
+            "url": "https://newsworld.life/?page=games-zone&game=jeep-racing",
+            "genre": "Racing & Speed",
+            "description": "All-terrain dune rally with rugged 4x4 suspension and desert boost canisters.",
+            "gamePlatform": "Web Browser",
+            "playMode": "SinglePlayer",
+            "applicationCategory": "Game",
+            "operatingSystem": "Any",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "image": "https://newsworld.life/images/games/jeep-racing.jpg"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "url": "https://newsworld.life/?page=games-zone&game=bus-racing",
+          "item": {
+            "@type": "VideoGame",
+            "name": "Turbo City Bus Racing",
+            "url": "https://newsworld.life/?page=games-zone&game=bus-racing",
+            "genre": "Racing & Speed",
+            "description": "Drive an express metropolitan passenger coach, brake for curbside bus stops, and beat downtown traffic.",
+            "gamePlatform": "Web Browser",
+            "playMode": "SinglePlayer",
+            "applicationCategory": "Game",
+            "operatingSystem": "Any",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "url": "https://newsworld.life/?page=games-zone&game=truck-racing",
+          "item": {
+            "@type": "VideoGame",
+            "name": "Heavy Cargo Semi-Truck Hauler",
+            "url": "https://newsworld.life/?page=games-zone&game=truck-racing",
+            "genre": "Racing & Speed",
+            "description": "Command an articulated heavy freight semi-truck with trailer sway, diesel turbo, and highway checkpoints.",
+            "gamePlatform": "Web Browser",
+            "playMode": "SinglePlayer",
+            "applicationCategory": "Game",
+            "operatingSystem": "Any",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "url": "https://newsworld.life/?page=games-zone&game=eight-ball-pool",
+          "item": {
+            "@type": "VideoGame",
+            "name": "8-Ball Pool",
+            "url": "https://newsworld.life/?page=games-zone&game=eight-ball-pool",
+            "genre": "Precision & Board Games",
+            "description": "Tournament-blue baize billiards with aim guide, cue power meter, and smooth ball physics.",
+            "gamePlatform": "Web Browser",
+            "playMode": "SinglePlayer",
+            "applicationCategory": "Game",
+            "operatingSystem": "Any",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "image": "https://newsworld.life/images/games/eight-ball-pool.jpg"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "url": "https://newsworld.life/?page=games-zone&game=snooker",
+          "item": {
+            "@type": "VideoGame",
+            "name": "Snooker 3D Pro",
+            "url": "https://newsworld.life/?page=games-zone&game=snooker",
+            "genre": "Precision & Board Games",
+            "description": "Championship emerald baize snooker table with calibrated break physics and color pots.",
+            "gamePlatform": "Web Browser",
+            "playMode": "SinglePlayer",
+            "applicationCategory": "Game",
+            "operatingSystem": "Any",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "image": "https://newsworld.life/images/games/snooker.jpg"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "url": "https://newsworld.life/?page=games-zone&game=ludo",
+          "item": {
+            "@type": "VideoGame",
+            "name": "Ludo Royale",
+            "url": "https://newsworld.life/?page=games-zone&game=ludo",
+            "genre": "Precision & Board Games",
+            "description": "Classic four-house visual board race with dice rolls, safe stars, opponent captures, and home-crown victory.",
+            "gamePlatform": "Web Browser",
+            "playMode": "SinglePlayer",
+            "applicationCategory": "Game",
+            "operatingSystem": "Any",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "image": "https://newsworld.life/images/games/ludo.jpg"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "url": "https://newsworld.life/?page=games-zone&game=snakes-ladders",
+          "item": {
+            "@type": "VideoGame",
+            "name": "Snakes & Ladders",
+            "url": "https://newsworld.life/?page=games-zone&game=snakes-ladders",
+            "genre": "Precision & Board Games",
+            "description": "Visual 1-to-100 board with illustrated bamboo ladders, curved snakes, animated dice, and CPU rival.",
+            "gamePlatform": "Web Browser",
+            "playMode": "SinglePlayer",
+            "applicationCategory": "Game",
+            "operatingSystem": "Any",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "url": "https://newsworld.life/?page=games-zone&game=archery",
+          "item": {
+            "@type": "VideoGame",
+            "name": "Olympic Bullseye Archery",
+            "url": "https://newsworld.life/?page=games-zone&game=archery",
+            "genre": "Precision & Board Games",
+            "description": "Draw the recurve bowstring, read wind & arc physics, and loose flying arrows into the gold bullseye.",
+            "gamePlatform": "Web Browser",
+            "playMode": "SinglePlayer",
+            "applicationCategory": "Game",
+            "operatingSystem": "Any",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "image": "https://newsworld.life/images/games/archery.jpg"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "url": "https://newsworld.life/?page=games-zone&game=bullet-shooting",
+          "item": {
+            "@type": "VideoGame",
+            "name": "Tactical Bullet Fire Shooting Range",
+            "url": "https://newsworld.life/?page=games-zone&game=bullet-shooting",
+            "genre": "Precision & Board Games",
+            "description": "First-person tactical gun range with weapon recoil, muzzle flash, tracers, magazine reload, and headshots.",
+            "gamePlatform": "Web Browser",
+            "playMode": "SinglePlayer",
+            "applicationCategory": "Game",
+            "operatingSystem": "Any",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "image": "https://newsworld.life/images/games/tactical-ops.jpg"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "url": "https://newsworld.life/?page=games-zone&game=table-tennis",
+          "item": {
+            "@type": "VideoGame",
+            "name": "Ping Pong Pro Table Tennis",
+            "url": "https://newsworld.life/?page=games-zone&game=table-tennis",
+            "genre": "Precision & Board Games",
+            "description": "1v1 high-tempo table tennis rally against AI with angled spin returns and lightning smashes.",
+            "gamePlatform": "Web Browser",
+            "playMode": "SinglePlayer",
+            "applicationCategory": "Game",
+            "operatingSystem": "Any",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 14,
+          "url": "https://newsworld.life/?page=games-zone&game=cricket",
+          "item": {
+            "@type": "VideoGame",
+            "name": "Cricket Super Sixes World Cup",
+            "url": "https://newsworld.life/?page=games-zone&game=cricket",
+            "genre": "Stadium Ball Sports",
+            "description": "Face fast deliveries on a 22-yard stadium pitch — time Off-Drives, Loft Sixes, and Leg Pulls in a 2-over chase.",
+            "gamePlatform": "Web Browser",
+            "playMode": "SinglePlayer",
+            "applicationCategory": "Game",
+            "operatingSystem": "Any",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "image": "https://newsworld.life/images/games/cricket.jpg"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 15,
+          "url": "https://newsworld.life/?page=games-zone&game=football",
+          "item": {
+            "@type": "VideoGame",
+            "name": "Super Football Champions League",
+            "url": "https://newsworld.life/?page=games-zone&game=football",
+            "genre": "Stadium Ball Sports",
+            "description": "Aim and curve thunderous penalty strikes past a diving goalkeeper under floodlights in a 6-kick shootout.",
+            "gamePlatform": "Web Browser",
+            "playMode": "SinglePlayer",
+            "applicationCategory": "Game",
+            "operatingSystem": "Any",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "image": "https://newsworld.life/images/games/football.jpg"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 16,
+          "url": "https://newsworld.life/?page=games-zone&game=hockey",
+          "item": {
+            "@type": "VideoGame",
+            "name": "Field Hockey World Champions",
+            "url": "https://newsworld.life/?page=games-zone&game=hockey",
+            "genre": "Stadium Ball Sports",
+            "description": "Fire sizzling astroturf penalty drag-flicks past the diving keeper into the top corners of the goal net.",
+            "gamePlatform": "Web Browser",
+            "playMode": "SinglePlayer",
+            "applicationCategory": "Game",
+            "operatingSystem": "Any",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 17,
+          "url": "https://newsworld.life/?page=games-zone&game=basketball",
+          "item": {
+            "@type": "VideoGame",
+            "name": "Pro Slam Dunk Basketball",
+            "url": "https://newsworld.life/?page=games-zone&game=basketball",
+            "genre": "Stadium Ball Sports",
+            "description": "Drag to launch parabolic arcs off the glass backboard or swish clean 3-pointers on a 45-second shot clock.",
+            "gamePlatform": "Web Browser",
+            "playMode": "SinglePlayer",
+            "applicationCategory": "Game",
+            "operatingSystem": "Any",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "image": "https://newsworld.life/images/games/basketball.jpg"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 18,
+          "url": "https://newsworld.life/?page=games-zone&game=tennis",
+          "item": {
+            "@type": "VideoGame",
+            "name": "Grand Slam Lawn Tennis Ace",
+            "url": "https://newsworld.life/?page=games-zone&game=tennis",
+            "genre": "Stadium Ball Sports",
+            "description": "Play 1v1 Wimbledon grass-court rallies against a tactical rival with cross-court forehands and smashes.",
+            "gamePlatform": "Web Browser",
+            "playMode": "SinglePlayer",
+            "applicationCategory": "Game",
+            "operatingSystem": "Any",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "image": "https://newsworld.life/images/games/tennis.jpg"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 19,
+          "url": "https://newsworld.life/?page=games-zone&game=boxing",
+          "item": {
+            "@type": "VideoGame",
+            "name": "Heavyweight Title Fight Boxing",
+            "url": "https://newsworld.life/?page=games-zone&game=boxing",
+            "genre": "Combat & Martial Arts",
+            "description": "Step into the ring for a 1v1 bout with jabs, uppercuts, blocking, and knockout combos.",
+            "gamePlatform": "Web Browser",
+            "playMode": "SinglePlayer",
+            "applicationCategory": "Game",
+            "operatingSystem": "Any",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "image": "https://newsworld.life/images/games/combat-arena.jpg"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 20,
+          "url": "https://newsworld.life/?page=games-zone&game=karate",
+          "item": {
+            "@type": "VideoGame",
+            "name": "Karate Black Belt Dojo Masters",
+            "url": "https://newsworld.life/?page=games-zone&game=karate",
+            "genre": "Combat & Martial Arts",
+            "description": "1v1 black-belt dojo showdown with lightning strikes, roundhouse kicks, and counter blocks.",
+            "gamePlatform": "Web Browser",
+            "playMode": "SinglePlayer",
+            "applicationCategory": "Game",
+            "operatingSystem": "Any",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "image": "https://newsworld.life/images/games/karate.jpg"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 21,
+          "url": "https://newsworld.life/?page=games-zone&game=wrestling",
+          "item": {
+            "@type": "VideoGame",
+            "name": "World Heavyweight Cage Wrestling",
+            "url": "https://newsworld.life/?page=games-zone&game=wrestling",
+            "genre": "Combat & Martial Arts",
+            "description": "High-impact 1v1 steel cage brawl with chops, powerbombs, counter blocks, and title KOs.",
+            "gamePlatform": "Web Browser",
+            "playMode": "SinglePlayer",
+            "applicationCategory": "Game",
+            "operatingSystem": "Any",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 22,
+          "url": "https://newsworld.life/?page=games-zone&game=police-vs-criminals",
+          "item": {
+            "@type": "VideoGame",
+            "name": "Police vs Criminals City Chase",
+            "url": "https://newsworld.life/?page=games-zone&game=police-vs-criminals",
+            "genre": "Tactical & War Battle",
+            "description": "High-speed interceptor pursuit across metropolitan highways with sirens and boost.",
+            "gamePlatform": "Web Browser",
+            "playMode": "SinglePlayer",
+            "applicationCategory": "Game",
+            "operatingSystem": "Any",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "image": "https://newsworld.life/images/games/police-vs-criminals.jpg"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 23,
+          "url": "https://newsworld.life/?page=games-zone&game=anti-terrorist",
+          "item": {
+            "@type": "VideoGame",
+            "name": "Anti-Terrorist Tactical Ops",
+            "url": "https://newsworld.life/?page=games-zone&game=anti-terrorist",
+            "genre": "Tactical & War Battle",
+            "description": "Night-ops tactical shooter with aiming carbine, muzzle flash, reload cycles, and hostile drones.",
+            "gamePlatform": "Web Browser",
+            "playMode": "SinglePlayer",
+            "applicationCategory": "Game",
+            "operatingSystem": "Any",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "image": "https://newsworld.life/images/games/anti-terrorist.jpg"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 24,
+          "url": "https://newsworld.life/?page=games-zone&game=war-battle",
+          "item": {
+            "@type": "VideoGame",
+            "name": "Frontline War Battle Warfare",
+            "url": "https://newsworld.life/?page=games-zone&game=war-battle",
+            "genre": "Tactical & War Battle",
+            "description": "Frontline tactical rifle combat against armored raiders and scout drones with reload mechanics.",
+            "gamePlatform": "Web Browser",
+            "playMode": "SinglePlayer",
+            "applicationCategory": "Game",
+            "operatingSystem": "Any",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "image": "https://newsworld.life/images/games/war-battle.jpg"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 25,
+          "url": "https://newsworld.life/?page=games-zone&game=flappy-neon-bird",
+          "item": {
+            "@type": "VideoGame",
+            "name": "Flappy Neon Bird",
+            "url": "https://newsworld.life/?page=games-zone&game=flappy-neon-bird",
+            "genre": "Quick Arcade",
+            "description": "Tap-to-glide precision flight weaving cleanly between illuminated city towers.",
+            "gamePlatform": "Web Browser",
+            "playMode": "SinglePlayer",
+            "applicationCategory": "Game",
+            "operatingSystem": "Any",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 26,
+          "url": "https://newsworld.life/?page=games-zone&game=snake-retro-3d",
+          "item": {
+            "@type": "VideoGame",
+            "name": "Snake Classic Retro 3D",
+            "url": "https://newsworld.life/?page=games-zone&game=snake-retro-3d",
+            "genre": "Quick Arcade",
+            "description": "Modernized glowing neon grid serpent with escalating speed and ruby energy orbs.",
+            "gamePlatform": "Web Browser",
+            "playMode": "SinglePlayer",
+            "applicationCategory": "Game",
+            "operatingSystem": "Any",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 27,
+          "url": "https://newsworld.life/?page=games-zone&game=tower-stack-builder",
+          "item": {
+            "@type": "VideoGame",
+            "name": "Tower Stack Builder",
+            "url": "https://newsworld.life/?page=games-zone&game=tower-stack-builder",
+            "genre": "Quick Arcade",
+            "description": "Drop skyline floors with surgical timing to stack an endless architectural spire.",
+            "gamePlatform": "Web Browser",
+            "playMode": "SinglePlayer",
+            "applicationCategory": "Game",
+            "operatingSystem": "Any",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 28,
+          "url": "https://newsworld.life/?page=games-zone&game=whack-a-mole",
+          "item": {
+            "@type": "VideoGame",
+            "name": "Whack-a-Mole Reflex",
+            "url": "https://newsworld.life/?page=games-zone&game=whack-a-mole",
+            "genre": "Quick Arcade",
+            "description": "Fast-hands arcade reflex cabinet testing reaction speed under rising tempo.",
+            "gamePlatform": "Web Browser",
+            "playMode": "SinglePlayer",
+            "applicationCategory": "Game",
+            "operatingSystem": "Any",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 29,
+          "url": "https://newsworld.life/?page=games-zone&game=battleship-naval",
+          "item": {
+            "@type": "VideoGame",
+            "name": "Battleship Naval Command",
+            "url": "https://newsworld.life/?page=games-zone&game=battleship-naval",
+            "genre": "Board Strategy",
+            "description": "Chart sonar coordinates and sink the enemy fleet across a tactical naval grid.",
+            "gamePlatform": "Web Browser",
+            "playMode": "SinglePlayer",
+            "applicationCategory": "Game",
+            "operatingSystem": "Any",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 30,
+          "url": "https://newsworld.life/?page=games-zone&game=connect-four-neon",
+          "item": {
+            "@type": "VideoGame",
+            "name": "Connect Four Neon",
+            "url": "https://newsworld.life/?page=games-zone&game=connect-four-neon",
+            "genre": "Board Strategy",
+            "description": "Outthink the tactical AI by linking four discs vertically, horizontally, or diagonally.",
+            "gamePlatform": "Web Browser",
+            "playMode": "SinglePlayer",
+            "applicationCategory": "Game",
+            "operatingSystem": "Any",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 31,
+          "url": "https://newsworld.life/?page=games-zone&game=reversi-othello",
+          "item": {
+            "@type": "VideoGame",
+            "name": "Reversi / Othello Master",
+            "url": "https://newsworld.life/?page=games-zone&game=reversi-othello",
+            "genre": "Board Strategy",
+            "description": "Capture corners and flip opponent lines across an 8x8 emerald tournament board.",
+            "gamePlatform": "Web Browser",
+            "playMode": "SinglePlayer",
+            "applicationCategory": "Game",
+            "operatingSystem": "Any",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 32,
+          "url": "https://newsworld.life/?page=games-zone&game=solitaire-klondike",
+          "item": {
+            "@type": "VideoGame",
+            "name": "Solitaire Klondike Pro",
+            "url": "https://newsworld.life/?page=games-zone&game=solitaire-klondike",
+            "genre": "Board Strategy",
+            "description": "Classic single-player card patience with clean suit stacks and rapid foundation draws.",
+            "gamePlatform": "Web Browser",
+            "playMode": "SinglePlayer",
+            "applicationCategory": "Game",
+            "operatingSystem": "Any",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 33,
+          "url": "https://newsworld.life/?page=games-zone&game=sudoku-master",
+          "item": {
+            "@type": "VideoGame",
+            "name": "Sudoku Master 9x9",
+            "url": "https://newsworld.life/?page=games-zone&game=sudoku-master",
+            "genre": "Brain Puzzles",
+            "description": "Crisp logic grid with row/column highlights and clean tabular number validation.",
+            "gamePlatform": "Web Browser",
+            "playMode": "SinglePlayer",
+            "applicationCategory": "Game",
+            "operatingSystem": "Any",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 34,
+          "url": "https://newsworld.life/?page=games-zone&game=minesweeper-tactical",
+          "item": {
+            "@type": "VideoGame",
+            "name": "Minesweeper Tactical",
+            "url": "https://newsworld.life/?page=games-zone&game=minesweeper-tactical",
+            "genre": "Brain Puzzles",
+            "description": "Deduce hidden mine coordinates, plant warning flags, and clear every safe sector.",
+            "gamePlatform": "Web Browser",
+            "playMode": "SinglePlayer",
+            "applicationCategory": "Game",
+            "operatingSystem": "Any",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 35,
+          "url": "https://newsworld.life/?page=games-zone&game=memory-match-3d",
+          "item": {
+            "@type": "VideoGame",
+            "name": "Memory Card Match 3D",
+            "url": "https://newsworld.life/?page=games-zone&game=memory-match-3d",
+            "genre": "Brain Puzzles",
+            "description": "Flip sculpted emblem tiles and chain spotless pair streaks in minimal moves.",
+            "gamePlatform": "Web Browser",
+            "playMode": "SinglePlayer",
+            "applicationCategory": "Game",
+            "operatingSystem": "Any",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 36,
+          "url": "https://newsworld.life/?page=games-zone&game=sliding-15-puzzle",
+          "item": {
+            "@type": "VideoGame",
+            "name": "Sliding 15-Number Tile Puzzle",
+            "url": "https://newsworld.life/?page=games-zone&game=sliding-15-puzzle",
+            "genre": "Brain Puzzles",
+            "description": "Restore sequential order across a brushed-metal 4x4 sliding tile frame.",
+            "gamePlatform": "Web Browser",
+            "playMode": "SinglePlayer",
+            "applicationCategory": "Game",
+            "operatingSystem": "Any",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 37,
+          "url": "https://newsworld.life/?page=games-zone&game=wordle-5",
+          "item": {
+            "@type": "VideoGame",
+            "name": "Daily Wordle 5-Letter",
+            "url": "https://newsworld.life/?page=games-zone&game=wordle-5",
+            "genre": "Word & Trivia",
+            "description": "Crack the five-letter editorial word in six attempts with color-coded letter feedback.",
+            "gamePlatform": "Web Browser",
+            "playMode": "SinglePlayer",
+            "applicationCategory": "Game",
+            "operatingSystem": "Any",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 38,
+          "url": "https://newsworld.life/?page=games-zone&game=world-trivia",
+          "item": {
+            "@type": "VideoGame",
+            "name": "World Trivia Quiz Pro",
+            "url": "https://newsworld.life/?page=games-zone&game=world-trivia",
+            "genre": "Word & Trivia",
+            "description": "Test global geography, science, and current affairs mastery against timed rounds.",
+            "gamePlatform": "Web Browser",
+            "playMode": "SinglePlayer",
+            "applicationCategory": "Game",
+            "operatingSystem": "Any",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 39,
+          "url": "https://newsworld.life/?page=games-zone&game=crossword-mini",
+          "item": {
+            "@type": "VideoGame",
+            "name": "Crossword Mini Grid",
+            "url": "https://newsworld.life/?page=games-zone&game=crossword-mini",
+            "genre": "Word & Trivia",
+            "description": "Bite-sized newsroom crossword puzzle built for quick daily mental sharpeners.",
+            "gamePlatform": "Web Browser",
+            "playMode": "SinglePlayer",
+            "applicationCategory": "Game",
+            "operatingSystem": "Any",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 40,
+          "url": "https://newsworld.life/?page=games-zone&game=word-scramble",
+          "item": {
+            "@type": "VideoGame",
+            "name": "Word Scramble Blitz",
+            "url": "https://newsworld.life/?page=games-zone&game=word-scramble",
+            "genre": "Word & Trivia",
+            "description": "Unscramble jumbled headline terms at speed to stack bonus XP multipliers.",
+            "gamePlatform": "Web Browser",
+            "playMode": "SinglePlayer",
+            "applicationCategory": "Game",
+            "operatingSystem": "Any",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
   </script>
 
   <!-- Google Fonts: English Inter, Playfair Editorial, Urdu Nastaliq, and Arabic -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Nastaliq+Urdu:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" crossorigin href="/assets/index-BxZV5-yF.css?v=20261217a">
-  <link rel="stylesheet" href="/assets/arcade-racer.css?v=20261217a">
-  <link rel="stylesheet" href="/assets/games-zone.css?v=20261217a">
-  <script src="/assets/arcade-racer.js?v=20261217a"></script>
-  <script src="/assets/games-zone.js?v=20261217a"></script>
-  <script type="module" crossorigin src="/assets/index-Bn9DiJaw.js?v=20261217a"></script>
-  <style>#nw-clean-editions-bar{display:none!important;}</style>
+  <link rel="stylesheet" href="/assets/index-BxZV5-yF.css?v=20261221a">
+  <link rel="stylesheet" href="/assets/arcade-racer.css?v=20261221a">
+  <link rel="stylesheet" href="/assets/games-zone.css?v=20261221a">
+  <script defer src="/assets/arcade-racer.js?v=20261221a"></script>
+  <script defer src="/assets/games-zone.js?v=20261221a"></script>
+  <script type="module" src="/assets/index-Bn9DiJaw.js?v=20261221a"></script>
+  <style>
+    #nw-clean-editions-bar{display:none!important;}
+    .nw-ad-shell{position:relative;overflow:hidden;border-radius:12px;will-change:transform;transform:translateZ(0);contain:layout paint;}
+    .nw-ad-shimmer{position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 25%,rgba(255,255,255,0.14) 48%,transparent 70%);transform:translateX(-120%);animation:nwAdShimmer 3.6s ease-in-out infinite;}
+    .nw-ad-progress{display:none!important;}
+    .nw-ad-progress::after{content:"";display:block;height:100%;width:100%;background:linear-gradient(90deg,#f59e0b,#38bdf8,#10b981);transform-origin:left center;animation:nwAdSweep 30s linear infinite;}
+    .nw-ad-progress-nat::after{animation-duration:40s;}
+    .nw-ad-rot{animation:nwAdFadeSlide .38s cubic-bezier(.22,.61,.36,1) both;}
+    .nw-ad-cta{position:relative;overflow:hidden;transition:transform .2s ease,filter .2s ease;}
+    .nw-ad-cta::after{content:"";position:absolute;top:0;left:-80%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.55),transparent);transform:skewX(-20deg);animation:nwBtnSheen 3.2s ease-in-out infinite;}
+    .nw-ad-cta:hover{transform:translateY(-1px) scale(1.03);filter:brightness(1.08);}
+    .nw-ad-marquee-wrap{overflow:hidden;min-width:0;flex:1;display:block;}
+    .nw-ad-marquee{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%;}
+    .nw-ad-t0{background:linear-gradient(120deg,#0f172a 0%,#1e293b 52%,#7f1d1d 100%);}
+    .nw-ad-t1{background:linear-gradient(120deg,#022c22 0%,#064e3b 52%,#0f172a 100%);}
+    .nw-ad-t2{background:linear-gradient(120deg,#1e1b4b 0%,#312e81 52%,#0f172a 100%);}
+    .nw-ad-t3{background:linear-gradient(120deg,#0c4a6e 0%,#0369a1 52%,#0f172a 100%);}
+    .nw-ad-t4{background:linear-gradient(120deg,#451a03 0%,#92400e 52%,#0f172a 100%);}
+    @keyframes nwAdShimmer{0%{transform:translateX(-120%);}65%,100%{transform:translateX(120%);}}
+    @keyframes nwAdSweep{0%{transform:scaleX(0);}100%{transform:scaleX(1);}}
+    @keyframes nwAdFadeSlide{from{opacity:.85;transform:translateY(3px);}to{opacity:1;transform:translateY(0);}}
+    @keyframes nwBtnSheen{0%,55%{left:-80%;}100%{left:140%;}}
+    .gz-ad-frame{position:relative;overflow:hidden;border-radius:10px;background:linear-gradient(120deg,#0f172a,#1e293b,#451a03);contain:layout paint;}
+    .gz-ad-frame::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 25%,rgba(255,255,255,0.12) 48%,transparent 70%);animation:nwAdShimmer 3.6s ease-in-out infinite;z-index:0;}
+    .gz-ad-iframe{transition:opacity .35s ease;}
+    @keyframes nwBootPulse{0%,100%{opacity:.55;}50%{opacity:1;}}
+    .nw-boot-bar{background:linear-gradient(90deg,#e2e8f0,#cbd5e1,#e2e8f0);border-radius:8px;animation:nwBootPulse 1.3s ease-in-out infinite;}
+    /* Full-Mode Inline Spin World + Write a Post Showcase (mounted at red line on ALL pages) */
+    #nw-inline-spin-write-anchor{width:100%;max-width:960px;margin:0 auto 14px;padding:0;box-sizing:border-box;font-family:system-ui,-apple-system,'Noto Sans Arabic',sans-serif;}
+    #nw-inline-spin-write-anchor *{box-sizing:border-box;}
+    .nw-sw-inline-card{width:100%;background:radial-gradient(circle at top left,#4c1d95 0%,#1e1b4b 45%,#0f172a 100%);border:2px solid #fbbf24;border-radius:22px;padding:16px;box-shadow:0 14px 36px rgba(15,23,42,.28);color:#fff;margin-bottom:10px;}
+    .nw-sw-inline-layout{display:flex;flex-direction:column;align-items:center;gap:14px;}
+    .nw-sw-inline-wheel-col{display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;}
+    .nw-sw-inline-info-col{width:100%;display:flex;flex-direction:column;gap:10px;min-width:0;}
+    .nw-sw-inline-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;}
+    .nw-sw-inline-title{font-size:19px;font-weight:900;color:#fef3c7;line-height:1.2;letter-spacing:.2px;}
+    .nw-sw-live-pill{background:linear-gradient(135deg,#dc2626,#ea580c);color:#fff;font-size:10px;font-weight:900;padding:3px 9px;border-radius:999px;letter-spacing:.06em;flex-shrink:0;}
+    .nw-sw-inline-sub{font-size:12px;color:#fde68a;line-height:1.5;margin-top:2px;}
+    .nw-sw-inline-stage{position:relative;width:min(252px,72vw);height:min(252px,72vw);display:flex;align-items:center;justify-content:center;margin:6px auto 2px;}
+    @media (min-width:720px){
+      .nw-sw-inline-card{padding:20px 22px;}
+      .nw-sw-inline-layout{flex-direction:row;align-items:center;gap:24px;}
+      .nw-sw-inline-stage{width:238px;height:238px;margin:0;}
+      .nw-sw-inline-info-col{flex:1;}
+    }
+    .nw-wp-inline-card{width:100%;background:linear-gradient(135deg,#064e3b 0%,#0f766e 50%,#1e1b4b 100%);border:2px solid #34d399;border-radius:18px;padding:12px;box-shadow:0 8px 22px rgba(6,78,59,.22);color:#fff;display:flex;flex-direction:column;gap:9px;}
+    .nw-wp-inline-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:0 2px;}
+    .nw-wp-inline-title{font-size:13px;font-weight:900;color:#ecfdf5;line-height:1.3;}
+    .nw-wp-inline-sub{font-size:11px;color:#a7f3d0;font-weight:700;line-height:1.3;}
+    .nw-wp-inline-actions{display:grid;grid-template-columns:1fr;gap:8px;width:100%;}
+    @media (min-width:520px){
+      .nw-wp-inline-actions{grid-template-columns:1fr 1fr;}
+    }
+    .nw-wp-btn{width:100%;background:linear-gradient(135deg,#10b981 0%,#059669 100%);color:#ffffff;border:1px solid rgba(255,255,255,.38);border-radius:13px;padding:11px 14px;font-size:13px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;line-height:1.3;text-align:center;box-shadow:0 4px 12px rgba(5,150,105,.38);transition:transform .16s ease,filter .16s ease;white-space:normal;word-break:break-word;}
+    .nw-wp-btn:hover{transform:translateY(-1px);filter:brightness(1.08);}
+    .nw-wp-prof-btn{width:100%;background:linear-gradient(135deg,#6366f1 0%,#7c3aed 100%);color:#fff;border:1px solid rgba(221,214,254,.5);border-radius:13px;padding:11px 14px;font-size:13px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;line-height:1.3;text-align:center;box-shadow:0 4px 12px rgba(109,40,217,.35);transition:transform .16s ease,filter .16s ease;white-space:normal;word-break:break-word;}
+    .nw-wp-prof-btn:hover{transform:translateY(-1px);filter:brightness(1.08);}
+    #nw-spin-world-modal{position:fixed;inset:0;width:100vw;height:100dvh;z-index:2147483000;background:radial-gradient(circle at top,#3b0764 0%,#0f172a 55%,#020617 100%);display:none;align-items:center;justify-content:center;padding:14px;box-sizing:border-box;overflow-y:auto;font-family:system-ui,-apple-system,'Noto Sans Arabic',sans-serif;color:#fff;}
+    #nw-spin-world-modal.nw-sw-open{display:flex;}
+    .nw-sw-card{width:100%;max-width:440px;background:linear-gradient(160deg,#1e1b4b 0%,#0f172a 60%,#1c1917 100%);border:2px solid rgba(251,191,36,.65);border-radius:22px;padding:18px 16px 16px;box-shadow:0 24px 60px rgba(0,0,0,.65);display:flex;flex-direction:column;align-items:center;gap:12px;position:relative;}
+    .nw-sw-head{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;}
+    .nw-sw-close{width:34px;height:34px;border-radius:999px;border:1px solid rgba(148,163,184,.45);background:rgba(30,41,59,.9);color:#f8fafc;font-size:17px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+    .nw-sw-wheel-stage{position:relative;width:min(286px,72vw);height:min(286px,72vw);display:flex;align-items:center;justify-content:center;margin:2px 0;}
+    .nw-sw-pointer{position:absolute;top:-12px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:13px solid transparent;border-right:13px solid transparent;border-top:26px solid #fbbf24;filter:drop-shadow(0 4px 6px rgba(0,0,0,.65));z-index:5;}
+    .nw-sw-wheel-svg{width:100%;height:100%;border-radius:50%;box-shadow:0 0 0 5px #fbbf24,0 0 28px rgba(251,191,36,.35),0 14px 36px rgba(0,0,0,.6);transition:transform 4.2s cubic-bezier(.14,.85,.18,1);transform:rotate(0deg);will-change:transform;}
+    .nw-sw-grid{width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:7px;}
+    .nw-sw-tile{background:rgba(15,23,42,.85);border:1px solid rgba(148,163,184,.28);border-radius:11px;padding:7px 6px;text-align:center;}
+    .nw-sw-tile-val{font-size:15px;font-weight:900;color:#fbbf24;line-height:1.2;}
+    .nw-sw-tile-lbl{font-size:10px;color:#cbd5e1;margin-top:2px;font-weight:700;}
+    .nw-sw-status{width:100%;background:rgba(15,23,42,.78);border:1px solid rgba(251,191,36,.36);border-radius:12px;padding:9px 11px;font-size:12px;line-height:1.6;color:#e2e8f0;text-align:center;}
+    .nw-sw-cta{width:100%;border:0;border-radius:14px;padding:13px 16px;font-size:14px;font-weight:900;cursor:pointer;background:linear-gradient(135deg,#fbbf24 0%,#f59e0b 52%,#dc2626 100%);color:#0f172a;box-shadow:0 8px 24px rgba(245,158,11,.42);transition:transform .16s ease,opacity .16s ease;line-height:1.35;}
+    .nw-sw-cta:disabled{opacity:.58;cursor:not-allowed;transform:none;}
+    @media (prefers-reduced-motion: reduce){.nw-ad-shimmer,.nw-ad-progress::after,.nw-ad-cta::after,.nw-ad-marquee,.nw-ad-rot,.gz-ad-frame::before,.nw-boot-bar{animation:none!important;}}
+  </style>
   <script>
     window.nwOpenEdition = function(mode) {
       var cat = mode === 'urdu' ? 'urdu' : (mode === 'nw' || mode === 'news-world' ? 'all' : 'all-news');
@@ -253,23 +1428,139 @@
   </script>
 </head>
 <body class="bg-slate-100 text-slate-900 antialiased selection:bg-red-600 selection:text-white">
-  <div id="root"></div>
+  <div id="root">
+    <div data-nw-skeleton="1" style="min-height:100vh;background:#f1f5f9;font-family:system-ui,-apple-system,sans-serif;color:#0f172a;">
+      <div style="background:#0f172a;color:#fff;padding:14px 16px;border-bottom:3px solid #dc2626;display:flex;align-items:center;justify-content:space-between;gap:12px;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div style="width:36px;height:36px;border-radius:10px;background:#dc2626;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;letter-spacing:-1px;">NW</div>
+          <div>
+            <div style="font-weight:900;font-size:16px;letter-spacing:.3px;line-height:1.1;">NEWS WORLD</div>
+            <div style="font-size:11px;color:#cbd5e1;margin-top:2px;">Independent Global News — Loading…</div>
+          </div>
+        </div>
+        <span style="background:#dc2626;color:#fff;font-size:10px;font-weight:800;padding:4px 8px;border-radius:999px;">LIVE</span>
+      </div>
+      <div style="max-width:960px;margin:0 auto;padding:16px;">
+        <div style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:8px 10px;margin-bottom:14px;display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:0 2px 8px rgba(15,23,42,.05);">
+          <div style="width:100%;max-width:468px;display:flex;justify-content:space-between;align-items:center;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#64748b;font-weight:700;"><span>SPONSORED · ADVERTISEMENT</span><a href="https://arwf.org/4/836486be084c128f3906329ff2894c2c" target="_blank" rel="noopener noreferrer sponsored" style="color:#b45309;text-decoration:none;">Featured Offer →</a></div>
+          <a href="https://arwf.org/4/836486be084c128f3906329ff2894c2c" target="_blank" rel="noopener noreferrer sponsored" class="nw-ad-shell nw-ad-t2" style="width:100%;max-width:468px;height:52px;border-radius:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 12px;text-decoration:none;color:#fff;box-sizing:border-box;"><span style="background:#fbbf24;color:#020617;font-size:9px;font-weight:900;padding:3px 6px;border-radius:5px;flex-shrink:0;">AD</span><span style="flex:1;min-width:0;font-size:12px;font-weight:700;color:#fef3c7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Popular Apps &amp; Global Partner Deals</span><span style="background:#fbbf24;color:#020617;font-size:10px;font-weight:900;padding:5px 9px;border-radius:7px;flex-shrink:0;">OPEN →</span></a>
+        </div>
+        <div id="nw-boot-notice" style="display:none;background:#fff;border:1px solid #fecaca;border-radius:14px;padding:16px;margin-bottom:14px;text-align:center;box-shadow:0 2px 10px rgba(15,23,42,.06);">
+          <div style="font-weight:800;font-size:14px;color:#991b1b;margin-bottom:6px;">Website is taking longer to load — please try again</div>
+          <div style="font-size:12px;color:#475569;margin-bottom:12px;">Connection was slow or interrupted. Tap below to reload News World.</div>
+          <button type="button" onclick="try{var u=new URL(location.href);u.searchParams.set('nw_r',Date.now());location.replace(u.toString());}catch(e){location.reload();}" style="background:#dc2626;color:#fff;border:0;border-radius:10px;padding:10px 20px;font-weight:800;font-size:13px;cursor:pointer;">Reload Website</button>
+        </div>
+        <div class="nw-boot-bar" style="height:68px;margin-bottom:14px;"></div>
+        <div style="background:#fff;border-radius:14px;padding:14px;border:1px solid #e2e8f0;margin-bottom:14px;">
+          <div class="nw-boot-bar" style="height:180px;margin-bottom:12px;"></div>
+          <div class="nw-boot-bar" style="height:18px;width:85%;margin-bottom:8px;"></div>
+          <div class="nw-boot-bar" style="height:14px;width:60%;"></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div style="background:#fff;border-radius:12px;padding:12px;border:1px solid #e2e8f0;">
+            <div class="nw-boot-bar" style="height:88px;margin-bottom:8px;"></div>
+            <div class="nw-boot-bar" style="height:12px;width:90%;"></div>
+          </div>
+          <div style="background:#fff;border-radius:12px;padding:12px;border:1px solid #e2e8f0;">
+            <div class="nw-boot-bar" style="height:88px;margin-bottom:8px;"></div>
+            <div class="nw-boot-bar" style="height:12px;width:75%;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <section id="nw-seo-hub" aria-label="News World Creator Earning Guide and Direct Links" style="background:#0f172a;color:#cbd5e1;border-top:1px solid #1e293b;padding:28px 16px 36px;font-family:Inter,system-ui,-apple-system,sans-serif;">
+    <div style="max-width:1160px;margin:0 auto;display:grid;gap:22px;">
+      <div>
+        <h2 style="margin:0 0 8px;font-size:18px;font-weight:800;color:#fef3c7;">News World &mdash; Global News &amp; Online Earning Platform</h2>
+        <p style="margin:0;font-size:13px;line-height:1.6;color:#94a3b8;">Earn money online on News World by writing articles, uploading original pictures, uploading videos, playing 40 live HTML5 games, and spinning Spin World. Built as a dedicated earning platform for journalists, social workers, doctors, chefs, tourists, teachers, business analysts, sports reporters, tech &amp; IT creators, hosts, and members worldwide.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;">
+        <div style="background:#1e293b;border:1px solid #334155;border-radius:12px;padding:14px;">
+          <h3 style="margin:0 0 6px;font-size:13px;font-weight:800;color:#fbbf24;">Earn Money by Creating</h3>
+          <ul style="margin:0;padding-left:16px;font-size:12px;line-height:1.8;color:#e2e8f0;">
+            <li><a href="/?page=editorial" style="color:#fde68a;text-decoration:none;">Earn Money by Writing Articles</a></li>
+            <li><a href="/?page=all-news" style="color:#fde68a;text-decoration:none;">Earn Money by Uploading Pictures</a></li>
+            <li><a href="/?page=showbiz-world" style="color:#fde68a;text-decoration:none;">Earn Money by Uploading Videos</a></li>
+            <li><a href="/?page=games-zone" style="color:#fde68a;text-decoration:none;">Earn Money by Playing Games</a></li>
+          </ul>
+        </div>
+        <div style="background:#1e293b;border:1px solid #334155;border-radius:12px;padding:14px;">
+          <h3 style="margin:0 0 6px;font-size:13px;font-weight:800;color:#38bdf8;">Earning Platforms by Profession</h3>
+          <ul style="margin:0;padding-left:16px;font-size:12px;line-height:1.8;color:#e2e8f0;">
+            <li><a href="/?page=politics" style="color:#bae6fd;text-decoration:none;">Platform for Journalists &amp; Reporters</a></li>
+            <li><a href="/?page=world" style="color:#bae6fd;text-decoration:none;">Platform for Social Workers</a></li>
+            <li><a href="/?page=health-world" style="color:#bae6fd;text-decoration:none;">Platform for Doctors &amp; Health Experts</a></li>
+            <li><a href="/?page=food-world" style="color:#bae6fd;text-decoration:none;">Platform for Chefs &amp; Recipe Creators</a></li>
+            <li><a href="/?page=booking-world" style="color:#bae6fd;text-decoration:none;">Platform for Tourists &amp; Travelers</a></li>
+            <li><a href="/?page=education-world" style="color:#bae6fd;text-decoration:none;">Platform for Teachers &amp; Students</a></li>
+          </ul>
+        </div>
+        <div style="background:#1e293b;border:1px solid #334155;border-radius:12px;padding:14px;">
+          <h3 style="margin:0 0 6px;font-size:13px;font-weight:800;color:#34d399;">All News World Pages</h3>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;font-size:11.5px;">
+            <a href="/" style="background:#0f172a;color:#a7f3d0;padding:4px 8px;border-radius:6px;border:1px solid #334155;text-decoration:none;">News World</a><a href="/?page=all-news" style="background:#0f172a;color:#a7f3d0;padding:4px 8px;border-radius:6px;border:1px solid #334155;text-decoration:none;">All News Live Feed</a><a href="/?page=news-world" style="background:#0f172a;color:#a7f3d0;padding:4px 8px;border-radius:6px;border:1px solid #334155;text-decoration:none;">News World (Global Edition)</a><a href="/?page=urdu-news-world" style="background:#0f172a;color:#a7f3d0;padding:4px 8px;border-radius:6px;border:1px solid #334155;text-decoration:none;">Urdu News World</a><a href="/?page=editorial" style="background:#0f172a;color:#a7f3d0;padding:4px 8px;border-radius:6px;border:1px solid #334155;text-decoration:none;">Editorial World</a><a href="/?page=booking-world" style="background:#0f172a;color:#a7f3d0;padding:4px 8px;border-radius:6px;border:1px solid #334155;text-decoration:none;">Booking World</a><a href="/?page=health-world" style="background:#0f172a;color:#a7f3d0;padding:4px 8px;border-radius:6px;border:1px solid #334155;text-decoration:none;">Health World</a><a href="/?page=food-world" style="background:#0f172a;color:#a7f3d0;padding:4px 8px;border-radius:6px;border:1px solid #334155;text-decoration:none;">Food World</a><a href="/?page=education-world" style="background:#0f172a;color:#a7f3d0;padding:4px 8px;border-radius:6px;border:1px solid #334155;text-decoration:none;">Education World</a><a href="/?page=business" style="background:#0f172a;color:#a7f3d0;padding:4px 8px;border-radius:6px;border:1px solid #334155;text-decoration:none;">Business World</a><a href="/?page=sports-world" style="background:#0f172a;color:#a7f3d0;padding:4px 8px;border-radius:6px;border:1px solid #334155;text-decoration:none;">Sports World</a><a href="/?page=games-zone" style="background:#0f172a;color:#a7f3d0;padding:4px 8px;border-radius:6px;border:1px solid #334155;text-decoration:none;">Games Zone</a><a href="/?page=showbiz-world" style="background:#0f172a;color:#a7f3d0;padding:4px 8px;border-radius:6px;border:1px solid #334155;text-decoration:none;">Showbiz World</a><a href="/?page=politics" style="background:#0f172a;color:#a7f3d0;padding:4px 8px;border-radius:6px;border:1px solid #334155;text-decoration:none;">Politics World</a><a href="/?page=science" style="background:#0f172a;color:#a7f3d0;padding:4px 8px;border-radius:6px;border:1px solid #334155;text-decoration:none;">Science World</a><a href="/?page=tech" style="background:#0f172a;color:#a7f3d0;padding:4px 8px;border-radius:6px;border:1px solid #334155;text-decoration:none;">Technical World</a><a href="/?page=it-world" style="background:#0f172a;color:#a7f3d0;padding:4px 8px;border-radius:6px;border:1px solid #334155;text-decoration:none;">IT World</a><a href="/?page=world" style="background:#0f172a;color:#a7f3d0;padding:4px 8px;border-radius:6px;border:1px solid #334155;text-decoration:none;">Global World</a>
+          </div>
+        </div>
+      </div>
+      <div style="background:#1e293b;border:1px solid #334155;border-radius:12px;padding:14px;">
+        <h3 style="margin:0 0 8px;font-size:13px;font-weight:800;color:#c4b5fd;">Direct Links to All 40 Live Online Games</h3>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:6px;font-size:11.5px;">
+          <a href="/?page=games-zone&amp;game=car-racing" style="color:#ddd6fe;text-decoration:none;background:#0f172a;border:1px solid #334155;border-radius:6px;padding:5px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="Formula GT Supercar Racing — Racing &amp; Speed">Formula GT Supercar Racing</a><a href="/?page=games-zone&amp;game=bike-racing" style="color:#ddd6fe;text-decoration:none;background:#0f172a;border:1px solid #334155;border-radius:6px;padding:5px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="Super Moto GP Bike Racing — Racing &amp; Speed">Super Moto GP Bike Racing</a><a href="/?page=games-zone&amp;game=horse-racing" style="color:#ddd6fe;text-decoration:none;background:#0f172a;border:1px solid #334155;border-radius:6px;padding:5px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="Royal Derby Horse Racing — Racing &amp; Speed">Royal Derby Horse Racing</a><a href="/?page=games-zone&amp;game=jeep-racing" style="color:#ddd6fe;text-decoration:none;background:#0f172a;border:1px solid #334155;border-radius:6px;padding:5px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="4x4 Off-Road Desert Jeep Rally — Racing &amp; Speed">4x4 Off-Road Desert Jeep Rally</a><a href="/?page=games-zone&amp;game=bus-racing" style="color:#ddd6fe;text-decoration:none;background:#0f172a;border:1px solid #334155;border-radius:6px;padding:5px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="Turbo City Bus Racing — Racing &amp; Speed">Turbo City Bus Racing</a><a href="/?page=games-zone&amp;game=truck-racing" style="color:#ddd6fe;text-decoration:none;background:#0f172a;border:1px solid #334155;border-radius:6px;padding:5px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="Heavy Cargo Semi-Truck Hauler — Racing &amp; Speed">Heavy Cargo Semi-Truck Hauler</a><a href="/?page=games-zone&amp;game=eight-ball-pool" style="color:#ddd6fe;text-decoration:none;background:#0f172a;border:1px solid #334155;border-radius:6px;padding:5px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="8-Ball Pool — Precision &amp; Board Games">8-Ball Pool</a><a href="/?page=games-zone&amp;game=snooker" style="color:#ddd6fe;text-decoration:none;background:#0f172a;border:1px solid #334155;border-radius:6px;padding:5px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="Snooker 3D Pro — Precision &amp; Board Games">Snooker 3D Pro</a><a href="/?page=games-zone&amp;game=ludo" style="color:#ddd6fe;text-decoration:none;background:#0f172a;border:1px solid #334155;border-radius:6px;padding:5px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="Ludo Royale — Precision &amp; Board Games">Ludo Royale</a><a href="/?page=games-zone&amp;game=snakes-ladders" style="color:#ddd6fe;text-decoration:none;background:#0f172a;border:1px solid #334155;border-radius:6px;padding:5px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="Snakes &amp; Ladders — Precision &amp; Board Games">Snakes &amp; Ladders</a><a href="/?page=games-zone&amp;game=archery" style="color:#ddd6fe;text-decoration:none;background:#0f172a;border:1px solid #334155;border-radius:6px;padding:5px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="Olympic Bullseye Archery — Precision &amp; Board Games">Olympic Bullseye Archery</a><a href="/?page=games-zone&amp;game=bullet-shooting" style="color:#ddd6fe;text-decoration:none;background:#0f172a;border:1px solid #334155;border-radius:6px;padding:5px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="Tactical Bullet Fire Shooting Range — Precision &amp; Board Games">Tactical Bullet Fire Shooting Range</a><a href="/?page=games-zone&amp;game=table-tennis" style="color:#ddd6fe;text-decoration:none;background:#0f172a;border:1px solid #334155;border-radius:6px;padding:5px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="Ping Pong Pro Table Tennis — Precision &amp; Board Games">Ping Pong Pro Table Tennis</a><a href="/?page=games-zone&amp;game=cricket" style="color:#ddd6fe;text-decoration:none;background:#0f172a;border:1px solid #334155;border-radius:6px;padding:5px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="Cricket Super Sixes World Cup — Stadium Ball Sports">Cricket Super Sixes World Cup</a><a href="/?page=games-zone&amp;game=football" style="color:#ddd6fe;text-decoration:none;background:#0f172a;border:1px solid #334155;border-radius:6px;padding:5px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="Super Football Champions League — Stadium Ball Sports">Super Football Champions League</a><a href="/?page=games-zone&amp;game=hockey" style="color:#ddd6fe;text-decoration:none;background:#0f172a;border:1px solid #334155;border-radius:6px;padding:5px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="Field Hockey World Champions — Stadium Ball Sports">Field Hockey World Champions</a><a href="/?page=games-zone&amp;game=basketball" style="color:#ddd6fe;text-decoration:none;background:#0f172a;border:1px solid #334155;border-radius:6px;padding:5px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="Pro Slam Dunk Basketball — Stadium Ball Sports">Pro Slam Dunk Basketball</a><a href="/?page=games-zone&amp;game=tennis" style="color:#ddd6fe;text-decoration:none;background:#0f172a;border:1px solid #334155;border-radius:6px;padding:5px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="Grand Slam Lawn Tennis Ace — Stadium Ball Sports">Grand Slam Lawn Tennis Ace</a><a href="/?page=games-zone&amp;game=boxing" style="color:#ddd6fe;text-decoration:none;background:#0f172a;border:1px solid #334155;border-radius:6px;padding:5px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="Heavyweight Title Fight Boxing — Combat &amp; Martial Arts">Heavyweight Title Fight Boxing</a><a href="/?page=games-zone&amp;game=karate" style="color:#ddd6fe;text-decoration:none;background:#0f172a;border:1px solid #334155;border-radius:6px;padding:5px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="Karate Black Belt Dojo Masters — Combat &amp; Martial Arts">Karate Black Belt Dojo Masters</a><a href="/?page=games-zone&amp;game=wrestling" style="color:#ddd6fe;text-decoration:none;background:#0f172a;border:1px solid #334155;border-radius:6px;padding:5px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="World Heavyweight Cage Wrestling — Combat &amp; Martial Arts">World Heavyweight Cage Wrestling</a><a href="/?page=games-zone&amp;game=police-vs-criminals" style="color:#ddd6fe;text-decoration:none;background:#0f172a;border:1px solid #334155;border-radius:6px;padding:5px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="Police vs Criminals City Chase — Tactical &amp; War Battle">Police vs Criminals City Chase</a><a href="/?page=games-zone&amp;game=anti-terrorist" style="color:#ddd6fe;text-decoration:none;background:#0f172a;border:1px solid #334155;border-radius:6px;padding:5px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="Anti-Terrorist Tactical Ops — Tactical &amp; War Battle">Anti-Terrorist Tactical Ops</a><a href="/?page=games-zone&amp;game=war-battle" style="color:#ddd6fe;text-decoration:none;background:#0f172a;border:1px solid #334155;border-radius:6px;padding:5px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="Frontline War Battle Warfare — Tactical &amp; War Battle">Frontline War Battle Warfare</a><a href="/?page=games-zone&amp;game=flappy-neon-bird" style="color:#ddd6fe;text-decoration:none;background:#0f172a;border:1px solid #334155;border-radius:6px;padding:5px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="Flappy Neon Bird — Quick Arcade">Flappy Neon Bird</a><a href="/?page=games-zone&amp;game=snake-retro-3d" style="color:#ddd6fe;text-decoration:none;background:#0f172a;border:1px solid #334155;border-radius:6px;padding:5px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="Snake Classic Retro 3D — Quick Arcade">Snake Classic Retro 3D</a><a href="/?page=games-zone&amp;game=tower-stack-builder" style="color:#ddd6fe;text-decoration:none;background:#0f172a;border:1px solid #334155;border-radius:6px;padding:5px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="Tower Stack Builder — Quick Arcade">Tower Stack Builder</a><a href="/?page=games-zone&amp;game=whack-a-mole" style="color:#ddd6fe;text-decoration:none;background:#0f172a;border:1px solid #334155;border-radius:6px;padding:5px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="Whack-a-Mole Reflex — Quick Arcade">Whack-a-Mole Reflex</a><a href="/?page=games-zone&amp;game=battleship-naval" style="color:#ddd6fe;text-decoration:none;background:#0f172a;border:1px solid #334155;border-radius:6px;padding:5px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="Battleship Naval Command — Board Strategy">Battleship Naval Command</a><a href="/?page=games-zone&amp;game=connect-four-neon" style="color:#ddd6fe;text-decoration:none;background:#0f172a;border:1px solid #334155;border-radius:6px;padding:5px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="Connect Four Neon — Board Strategy">Connect Four Neon</a><a href="/?page=games-zone&amp;game=reversi-othello" style="color:#ddd6fe;text-decoration:none;background:#0f172a;border:1px solid #334155;border-radius:6px;padding:5px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="Reversi / Othello Master — Board Strategy">Reversi / Othello Master</a><a href="/?page=games-zone&amp;game=solitaire-klondike" style="color:#ddd6fe;text-decoration:none;background:#0f172a;border:1px solid #334155;border-radius:6px;padding:5px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="Solitaire Klondike Pro — Board Strategy">Solitaire Klondike Pro</a><a href="/?page=games-zone&amp;game=sudoku-master" style="color:#ddd6fe;text-decoration:none;background:#0f172a;border:1px solid #334155;border-radius:6px;padding:5px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="Sudoku Master 9x9 — Brain Puzzles">Sudoku Master 9x9</a><a href="/?page=games-zone&amp;game=minesweeper-tactical" style="color:#ddd6fe;text-decoration:none;background:#0f172a;border:1px solid #334155;border-radius:6px;padding:5px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="Minesweeper Tactical — Brain Puzzles">Minesweeper Tactical</a><a href="/?page=games-zone&amp;game=memory-match-3d" style="color:#ddd6fe;text-decoration:none;background:#0f172a;border:1px solid #334155;border-radius:6px;padding:5px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="Memory Card Match 3D — Brain Puzzles">Memory Card Match 3D</a><a href="/?page=games-zone&amp;game=sliding-15-puzzle" style="color:#ddd6fe;text-decoration:none;background:#0f172a;border:1px solid #334155;border-radius:6px;padding:5px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="Sliding 15-Number Tile Puzzle — Brain Puzzles">Sliding 15-Number Tile Puzzle</a><a href="/?page=games-zone&amp;game=wordle-5" style="color:#ddd6fe;text-decoration:none;background:#0f172a;border:1px solid #334155;border-radius:6px;padding:5px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="Daily Wordle 5-Letter — Word &amp; Trivia">Daily Wordle 5-Letter</a><a href="/?page=games-zone&amp;game=world-trivia" style="color:#ddd6fe;text-decoration:none;background:#0f172a;border:1px solid #334155;border-radius:6px;padding:5px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="World Trivia Quiz Pro — Word &amp; Trivia">World Trivia Quiz Pro</a><a href="/?page=games-zone&amp;game=crossword-mini" style="color:#ddd6fe;text-decoration:none;background:#0f172a;border:1px solid #334155;border-radius:6px;padding:5px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="Crossword Mini Grid — Word &amp; Trivia">Crossword Mini Grid</a><a href="/?page=games-zone&amp;game=word-scramble" style="color:#ddd6fe;text-decoration:none;background:#0f172a;border:1px solid #334155;border-radius:6px;padding:5px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="Word Scramble Blitz — Word &amp; Trivia">Word Scramble Blitz</a>
+        </div>
+      </div>
+      <div style="font-size:11px;color:#64748b;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;">
+        <span>&copy; 2026 News World (newsworld.life) &middot; CEO &amp; Chief Editor: Muhammad Nadeem Faisal</span>
+        <span style="display:flex;flex-wrap:wrap;gap:10px;">
+          <a href="/sitemap.xml" style="color:#94a3b8;text-decoration:none;">Sitemap</a>
+          <a href="/games-sitemap.xml" style="color:#94a3b8;text-decoration:none;">40 Games Sitemap</a>
+          <a href="/news-sitemap.xml" style="color:#94a3b8;text-decoration:none;">News Sitemap</a>
+          <a href="/rss.xml" style="color:#94a3b8;text-decoration:none;">RSS</a>
+        </span>
+      </div>
+    </div>
+  </section>
 
   <script>
-    // Verified Creator & Publisher Compensation Recording Protocol (95% CEO Muhammad Nadeem Faisal, 5% Reporter Royalty)
-    function recordJournalistImpression(reporterId, postImpressionValue) {
-      // 1. Digital advertising gross revenue
-      var totalRevenue = (postImpressionValue !== undefined && postImpressionValue !== null) ? Number(postImpressionValue) : 10.0;
-      
-      // 2. Verified allocation: 95% CEO Muhammad Nadeem Faisal, 5% Reporter Royalty
-      var editorShare = Math.round(totalRevenue * 0.95 * 100) / 100;
-      var journalistShare = Math.round(totalRevenue * 0.05 * 100) / 100;
+    (function() {
+      var shown = false;
+      function showBootNotice() {
+        if (shown) return;
+        var root = document.getElementById('root');
+        if (!root || !root.querySelector('[data-nw-skeleton="1"]')) return;
+        var box = document.getElementById('nw-boot-notice');
+        if (box) { box.style.display = 'block'; shown = true; }
+      }
+      window.addEventListener('error', function(ev) {
+        var t = ev && ev.target;
+        if (t && t.tagName === 'SCRIPT' && String(t.src || '').indexOf('index-Bn9DiJaw') !== -1) {
+          showBootNotice();
+        }
+      }, true);
+      window.setTimeout(showBootNotice, 12000);
+    })();
+  </script>
+
+  <script>
+    // Verified Creator & Publisher Compensation Recording Protocol (>=95% Publisher, <=5% Guaranteed User Reward)
+    function recordJournalistImpression(reporterId, postImpressionValue, rewardGuaranteed, placementId) {
+      var isGuaranteed = rewardGuaranteed === true;
+      var totalRevenue = (postImpressionValue !== undefined && postImpressionValue !== null) ? Number(postImpressionValue) : 0.02;
+      if (!isFinite(totalRevenue) || totalRevenue <= 0) totalRevenue = 0.02;
+      var maxShare = 0.05; // Strictly <= 5% of publisher ad revenue
+      var journalistShare = isGuaranteed ? Math.round(totalRevenue * maxShare * 10000) / 10000 : 0;
+      var editorShare = Math.round((totalRevenue - journalistShare) * 10000) / 10000;
 
       // 3. Persistent server sync
       var payload = {
         reporter_id: reporterId || 'chief-editor-nadeem-faisal',
         earned_amount: journalistShare,
         editor_amount: editorShare,
+        reward_guaranteed: isGuaranteed,
+        unity_game_id: '800541415',
+        unity_placement_id: placementId || 'BP_Rewarded_iOS',
+        user_share_cap: '5%',
         timestamp: new Date().toISOString(),
         device: navigator.userAgent
       };
@@ -326,5 +1617,758 @@
     }
   </script>
 
+  <script>
+    (function() {
+      var WALLET_KEY = 'nw_unity_guaranteed_wallet_v1';
+      var COINS_KEY = 'nw_fun_coins';
+      var SESSION_KEY = 'nw_profile_unity_session_v1';
+      var DURATION_KEY = 'nw_unity_reward_duration_sec';
+      var MAX_SHARE = 0.05;
+      var MIN_VIDEO_SECONDS = 30;
+      var MAX_VIDEO_SECONDS = 60;
+      var DEFAULT_VIDEO_SECONDS = 30;
+      var PROFILE_WINDOW_MS = 10 * 60 * 1000;
+      var DEFAULT_GROSS_USD = 0.02;
+      var activeOverlay = null;
+      var pendingNativeResolve = null;
+
+      function clampDuration(val) {
+        var n = Math.round(Number(val));
+        if (!isFinite(n)) return DEFAULT_VIDEO_SECONDS;
+        return Math.max(MIN_VIDEO_SECONDS, Math.min(MAX_VIDEO_SECONDS, n));
+      }
+
+      function getRewardedDurationSec() {
+        try {
+          var saved = localStorage.getItem(DURATION_KEY);
+          if (saved) return clampDuration(saved);
+        } catch(e) {}
+        return DEFAULT_VIDEO_SECONDS;
+      }
+
+      function setRewardedDurationSec(sec) {
+        var d = clampDuration(sec);
+        try { localStorage.setItem(DURATION_KEY, String(d)); } catch(e) {}
+        return d;
+      }
+
+      function readWallet() {
+        try {
+          var raw = JSON.parse(localStorage.getItem(WALLET_KEY) || 'null');
+          var coins = parseInt(localStorage.getItem(COINS_KEY) || '100', 10);
+          if (!isFinite(coins)) coins = 100;
+          return {
+            guaranteedUsd: Number(raw && raw.guaranteedUsd) || 0,
+            totalPublisherUsd: Number(raw && raw.totalPublisherUsd) || 0,
+            verified30sViews: Number(raw && raw.verified30sViews) || 0,
+            coins: coins,
+            lastGrantedAt: (raw && raw.lastGrantedAt) || null
+          };
+        } catch(e) {
+          return { guaranteedUsd: 0, totalPublisherUsd: 0, verified30sViews: 0, coins: 100, lastGrantedAt: null };
+        }
+      }
+
+      function saveGuaranteedGrant(grossUsd, profileId, placementId) {
+        var gross = Number(grossUsd);
+        if (!isFinite(gross) || gross <= 0) gross = DEFAULT_GROSS_USD;
+        var userUsd = Math.round(gross * Math.min(MAX_SHARE, 0.05) * 10000) / 10000;
+        var publisherUsd = Math.round((gross - userUsd) * 10000) / 10000;
+        var coinsGain = 5;
+        var w = readWallet();
+        var next = {
+          guaranteedUsd: Math.round((w.guaranteedUsd + userUsd) * 10000) / 10000,
+          totalPublisherUsd: Math.round((w.totalPublisherUsd + publisherUsd) * 10000) / 10000,
+          verified30sViews: w.verified30sViews + 1,
+          coins: w.coins + coinsGain,
+          lastGrantedAt: new Date().toISOString()
+        };
+        try {
+          localStorage.setItem(WALLET_KEY, JSON.stringify(next));
+          localStorage.setItem(COINS_KEY, String(next.coins));
+          var sess = getProfileVideoSession();
+          if (sess && sess.active) {
+            sess.completed30sVideos = (Number(sess.completed30sVideos) || 0) + 1;
+            sess.guaranteedUsd = Math.round(((Number(sess.guaranteedUsd) || 0) + userUsd) * 10000) / 10000;
+            localStorage.setItem(SESSION_KEY, JSON.stringify(sess));
+            window.dispatchEvent(new CustomEvent('nw:profile-unity-session', { detail: sess }));
+          }
+        } catch(e) {}
+        try {
+          if (typeof window.recordJournalistImpression === 'function') {
+            window.recordJournalistImpression(profileId || 'verified-creator', gross, true, placementId || 'BP_Rewarded_iOS');
+          }
+        } catch(e) {}
+        try {
+          window.dispatchEvent(new CustomEvent('nw:unity-reward-granted', {
+            detail: { userUsd: userUsd, publisherUsd: publisherUsd, grossUsd: gross, coinsGain: coinsGain, wallet: next, placementId: placementId }
+          }));
+        } catch(e) {}
+        return { userUsd: userUsd, publisherUsd: publisherUsd, coinsGain: coinsGain, wallet: next };
+      }
+
+      function getProfileVideoSession() {
+        try {
+          var raw = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
+          if (!raw || !raw.expiresAt) return null;
+          var now = Date.now();
+          var remainingMs = Math.max(0, Number(raw.expiresAt) - now);
+          raw.active = remainingMs > 0;
+          raw.remainingMs = remainingMs;
+          return raw;
+        } catch(e) {
+          return null;
+        }
+      }
+
+      window.onUnityAdsRewardComplete = function(placementId, status, revenueUsd) {
+        var granted = (status === 'COMPLETED' || status === 'GRANTED');
+        var res = granted
+          ? Object.assign({ granted: true, status: 'GRANTED', placementId: placementId || 'BP_Rewarded_iOS' }, saveGuaranteedGrant(revenueUsd || DEFAULT_GROSS_USD, 'native-ios-user', placementId || 'BP_Rewarded_iOS'))
+          : { granted: false, status: status || 'SKIPPED', userUsd: 0, coinsGain: 0, wallet: readWallet() };
+        if (pendingNativeResolve) {
+          var fn = pendingNativeResolve;
+          pendingNativeResolve = null;
+          fn(res);
+        }
+        return res;
+      };
+
+      function openFullscreenAd(opts) {
+        opts = opts || {};
+        var mode = opts.mode === 'interstitial' ? 'interstitial' : 'rewarded';
+        var placementId = opts.placementId || (mode === 'interstitial' ? 'BP_Interstitial_iOS' : 'BP_Rewarded_iOS');
+        var requestedSec = opts.durationSec !== undefined
+          ? opts.durationSec
+          : (opts.minDurationSec !== undefined ? opts.minDurationSec : getRewardedDurationSec());
+        var requiredSec = mode === 'rewarded'
+          ? Math.max(MIN_VIDEO_SECONDS, clampDuration(requestedSec))
+          : 10;
+        var profileId = opts.profileId || 'verified-creator';
+        var grossUsd = Number(opts.estimatedGrossUsd || DEFAULT_GROSS_USD);
+
+        return new Promise(function(resolve) {
+          var nativeDispatched = window.NewsWorldUnityAds._notifyNative(mode === 'interstitial' ? 'showInterstitial' : 'showRewarded', placementId, requiredSec);
+          if (nativeDispatched) {
+            pendingNativeResolve = function(res) {
+              if (typeof opts.onComplete === 'function') opts.onComplete(res);
+              resolve(res);
+            };
+            return;
+          }
+
+          if (activeOverlay && activeOverlay.parentNode) {
+            activeOverlay.parentNode.removeChild(activeOverlay);
+          }
+
+          var enteredNativeFs = false;
+          try {
+            var currentFs = document.fullscreenElement || document.webkitFullscreenElement;
+            if (!currentFs) {
+              var fsTarget = document.documentElement;
+              var reqFs = fsTarget.requestFullscreen || fsTarget.webkitRequestFullscreen;
+              if (typeof reqFs === 'function') {
+                var fsPromise = reqFs.call(fsTarget);
+                if (fsPromise && typeof fsPromise.then === 'function') {
+                  fsPromise.then(function() { enteredNativeFs = true; }).catch(function() {});
+                } else {
+                  enteredNativeFs = true;
+                }
+              }
+            }
+          } catch (e) {}
+
+          var wrap = document.createElement('div');
+          wrap.id = 'nw-unity-fullscreen-overlay';
+          wrap.setAttribute('role', 'dialog');
+          wrap.setAttribute('aria-modal', 'true');
+          wrap.setAttribute('data-ad-network', 'unity-ads');
+          wrap.setAttribute('data-unity-game-id', '800541415');
+          wrap.setAttribute('data-min-duration-sec', String(mode === 'rewarded' ? MIN_VIDEO_SECONDS : 10));
+          wrap.style.cssText = 'position:fixed;inset:0;width:100vw;height:100dvh;max-width:100vw;max-height:100dvh;box-sizing:border-box;overflow:hidden;z-index:2147483647;background:radial-gradient(circle at top,#1e1b4b 0%,#020617 65%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:16px;font-family:system-ui,-apple-system,sans-serif;';
+
+          var sess = getProfileVideoSession();
+          var sessInfo = (sess && sess.active) ? (' · Profile 10m Window: ' + Math.ceil(sess.remainingMs / 60000) + 'm left') : '';
+          var durControls = mode === 'rewarded'
+            ? '<div style="display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:4px;">' +
+                '<span style="font-size:11px;color:#94a3b8;font-weight:700;">Video Length (30s–60s):</span>' +
+                [30, 45, 60].map(function(sec) {
+                  var active = sec === requiredSec;
+                  return '<button type="button" data-nw-dur="' + sec + '" style="padding:5px 11px;border-radius:999px;font-size:11px;font-weight:800;cursor:pointer;border:1px solid ' + (active ? '#818cf8' : '#334155') + ';background:' + (active ? '#4f46e5' : '#0f172a') + ';color:#fff;">' + sec + 's</button>';
+                }).join('') +
+              '</div>'
+            : '';
+
+          wrap.innerHTML =
+            '<div style="width:100%;max-width:720px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid rgba(148,163,184,0.25);padding-bottom:12px;">' +
+              '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
+                '<span style="background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;">UNITY ADS VIDEO</span>' +
+                '<span style="font-family:monospace;font-size:11px;color:#cbd5e1;">Game ID: 800541415 · ' + placementId + sessInfo + '</span>' +
+              '</div>' +
+              '<button id="nw-unity-skip-btn" type="button" style="background:#334155;color:#f8fafc;border:1px solid #475569;padding:6px 12px;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer;">Skip (No Reward)</button>' +
+            '</div>' +
+            '<div style="width:100%;max-width:720px;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:12px 0;overflow-y:auto;">' +
+              '<div id="nw-unity-video-stage" style="width:100%;max-width:520px;aspect-ratio:16/9;background:linear-gradient(135deg,#0f172a 0%,#1e1b4b 50%,#312e81 100%);border:2px solid rgba(129,140,248,0.55);border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:18px;box-shadow:0 20px 50px rgba(0,0,0,0.45);position:relative;overflow:hidden;">' +
+                '<div style="position:absolute;top:12px;left:12px;background:rgba(15,23,42,0.85);border:1px solid rgba(129,140,248,0.45);color:#c7d2fe;font-size:10px;font-weight:800;padding:3px 9px;border-radius:999px;font-family:monospace;">UNITY SDK · ' + placementId + '</div>' +
+                '<div id="nw-unity-timer-badge" style="font-size:44px;font-weight:900;color:#fbbf24;font-family:monospace;line-height:1;">' + requiredSec + 's</div>' +
+                '<div style="font-size:13px;font-weight:800;color:#e0e7ff;">' + (mode === 'rewarded' ? 'Rewarded Unity Video Player (30s–60s)' : 'Unity Interstitial Break') + '</div>' +
+                '<div style="font-size:11px;color:#cbd5e1;max-width:420px;line-height:1.55;">Browser preview mode: live paid Unity video loads inside the native iOS/Android app (Unity SDK: 800541415).</div>' +
+                '<div style="width:100%;max-width:420px;height:10px;background:#0f172a;border-radius:999px;overflow:hidden;border:1px solid #475569;">' +
+                  '<div id="nw-unity-progress" style="width:0%;height:100%;background:linear-gradient(90deg,#6366f1,#f59e0b,#10b981);transition:width 0.3s linear;"></div>' +
+                '</div>' +
+                durControls +
+              '</div>' +
+              '<p id="nw-unity-status" style="font-size:13px;color:#e2e8f0;max-width:520px;line-height:1.6;margin:0;">' +
+                (mode === 'rewarded'
+                  ? 'Watch the full ' + requiredSec + 's fullscreen Unity video to earn your guaranteed reward. Skipping early gives 0 reward. User share is capped at ≤5%.'
+                  : 'News World fullscreen Unity break — continue after 10 seconds.') +
+              '</p>' +
+            '</div>' +
+            '<div style="width:100%;max-width:720px;display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid rgba(148,163,184,0.25);padding-top:12px;">' +
+              '<span style="font-size:11px;color:#94a3b8;">Org Core: 18968572876448 · Unity Only · Guaranteed Cap ≤ 5% User / ≥ 95% Publisher</span>' +
+              '<button id="nw-unity-claim-btn" type="button" disabled style="background:#334155;color:#94a3b8;border:0;padding:10px 18px;border-radius:12px;font-size:13px;font-weight:900;cursor:not-allowed;">Wait ' + requiredSec + 's...</button>' +
+            '</div>';
+
+          var hostParent = document.fullscreenElement || document.webkitFullscreenElement || document.body;
+          hostParent.appendChild(wrap);
+          activeOverlay = wrap;
+          var prevOverflow = document.body.style.overflow;
+          document.body.style.overflow = 'hidden';
+
+          var elapsed = 0;
+          var completed = false;
+          var timerEl = wrap.querySelector('#nw-unity-timer-badge');
+          var progEl = wrap.querySelector('#nw-unity-progress');
+          var statusEl = wrap.querySelector('#nw-unity-status');
+          var skipBtn = wrap.querySelector('#nw-unity-skip-btn');
+          var claimBtn = wrap.querySelector('#nw-unity-claim-btn');
+
+          var durButtons = wrap.querySelectorAll('[data-nw-dur]');
+          Array.prototype.forEach.call(durButtons, function(btn) {
+            btn.addEventListener('click', function() {
+              if (completed) return;
+              requiredSec = setRewardedDurationSec(btn.getAttribute('data-nw-dur'));
+              elapsed = 0;
+              if (timerEl) timerEl.textContent = requiredSec + 's';
+              if (progEl) progEl.style.width = '0%';
+              if (claimBtn) claimBtn.textContent = 'Wait ' + requiredSec + 's...';
+              if (statusEl) {
+                statusEl.textContent = 'Watch the full ' + requiredSec + 's fullscreen Unity video to earn your guaranteed reward. Skipping early gives 0 reward. User share is capped at ≤5%.';
+              }
+              Array.prototype.forEach.call(durButtons, function(b) {
+                var isAct = Number(b.getAttribute('data-nw-dur')) === requiredSec;
+                b.style.background = isAct ? '#4f46e5' : '#0f172a';
+                b.style.borderColor = isAct ? '#818cf8' : '#334155';
+              });
+            });
+          });
+
+          var interval = window.setInterval(function() {
+            if (document.hidden || completed) return;
+            elapsed += 1;
+            var left = Math.max(0, requiredSec - elapsed);
+            var pct = Math.min(100, Math.round((elapsed / requiredSec) * 100));
+            if (timerEl) timerEl.textContent = left > 0 ? (left + 's') : 'GRANTED ✓';
+            if (progEl) progEl.style.width = pct + '%';
+            if (left > 0) {
+              if (claimBtn) claimBtn.textContent = 'Wait ' + left + 's...';
+            } else {
+              completed = true;
+              window.clearInterval(interval);
+              if (timerEl) timerEl.style.color = '#34d399';
+              if (statusEl) {
+                statusEl.textContent = mode === 'rewarded'
+                  ? requiredSec + 's Unity video completed! Reward guaranteed (user share ≤5%) — tap below to claim.'
+                  : 'Video break completed. Tap below to continue.';
+              }
+              if (skipBtn) skipBtn.style.display = 'none';
+              if (claimBtn) {
+                claimBtn.disabled = false;
+                claimBtn.style.cursor = 'pointer';
+                claimBtn.style.background = 'linear-gradient(135deg,#10b981,#059669)';
+                claimBtn.style.color = '#ffffff';
+                claimBtn.textContent = mode === 'rewarded' ? 'Claim Guaranteed Reward (≤5%) ✓' : 'Continue to News World ✓';
+              }
+            }
+          }, 1000);
+
+          function cleanup(granted) {
+            window.clearInterval(interval);
+            document.body.style.overflow = prevOverflow;
+            if (wrap.parentNode) wrap.parentNode.removeChild(wrap);
+            if (activeOverlay === wrap) activeOverlay = null;
+            if (enteredNativeFs) {
+              try {
+                var exitFs = document.exitFullscreen || document.webkitExitFullscreen;
+                if (typeof exitFs === 'function' && (document.fullscreenElement || document.webkitFullscreenElement)) {
+                  var exRes = exitFs.call(document);
+                  if (exRes && typeof exRes.catch === 'function') exRes.catch(function() {});
+                }
+              } catch (e) {}
+              enteredNativeFs = false;
+            }
+            var out;
+            if (granted && completed && mode === 'rewarded') {
+              var grant = saveGuaranteedGrant(grossUsd, profileId, placementId);
+              out = Object.assign({ granted: true, status: 'GRANTED', placementId: placementId, durationSec: requiredSec }, grant);
+            } else if (granted && completed) {
+              out = { granted: false, status: 'INTERSTITIAL_COMPLETED', placementId: placementId, durationSec: requiredSec, userUsd: 0, coinsGain: 0, wallet: readWallet() };
+            } else {
+              out = { granted: false, status: 'SKIPPED', placementId: placementId, durationSec: requiredSec, userUsd: 0, coinsGain: 0, wallet: readWallet() };
+            }
+            if (typeof opts.onComplete === 'function') opts.onComplete(out);
+            resolve(out);
+          }
+
+          if (skipBtn) skipBtn.addEventListener('click', function() { cleanup(false); });
+          if (claimBtn) claimBtn.addEventListener('click', function() { if (completed) cleanup(true); });
+        });
+      }
+
+      window.NewsWorldUnityAds = {
+        network: 'Unity Ads',
+        platform: 'iOS',
+        gameId: '800541415',
+        organizationCoreId: '18968572876448',
+        placements: {
+          rewarded: 'BP_Rewarded_iOS',
+          interstitial: 'BP_Interstitial_iOS',
+          banner: 'BP_Banner_iOS'
+        },
+        rewardedDurationSec: getRewardedDurationSec(),
+        minRewardedDurationSec: MIN_VIDEO_SECONDS,
+        maxRewardedDurationSec: MAX_VIDEO_SECONDS,
+        profileWindowSec: 600,
+        maxUserShareRate: MAX_SHARE,
+        nativeSdkRequiredForLiveVideo: true,
+        getRewardedDurationSec: getRewardedDurationSec,
+        setRewardedDurationSec: setRewardedDurationSec,
+        _notifyNative: function(action, placementId, durationSec) {
+          try {
+            var h = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.unityAds;
+            if (h && typeof h.postMessage === 'function') {
+              h.postMessage({
+                action: action,
+                gameId: '800541415',
+                organizationCoreId: '18968572876448',
+                placementId: placementId,
+                durationSec: clampDuration(durationSec || getRewardedDurationSec()),
+                minDurationSec: MIN_VIDEO_SECONDS,
+                maxDurationSec: MAX_VIDEO_SECONDS
+              });
+              return true;
+            }
+            if (window.UnityAdsBridge && typeof window.UnityAdsBridge.show === 'function') {
+              window.UnityAdsBridge.show(action, '800541415', placementId);
+              return true;
+            }
+          } catch(e) {}
+          return false;
+        },
+        getWallet: readWallet,
+        getProfileVideoSession: getProfileVideoSession,
+        openFullscreenAd: openFullscreenAd,
+        startProfileVideoSession: function(profileName, profileId) {
+          var now = Date.now();
+          var sess = {
+            profileId: profileId || ('creator-' + now),
+            profileName: profileName || 'Creator',
+            startedAt: now,
+            durationMs: PROFILE_WINDOW_MS,
+            expiresAt: now + PROFILE_WINDOW_MS,
+            completed30sVideos: 0,
+            guaranteedUsd: 0,
+            active: true,
+            remainingMs: PROFILE_WINDOW_MS
+          };
+          try {
+            localStorage.setItem(SESSION_KEY, JSON.stringify(sess));
+            window.dispatchEvent(new CustomEvent('nw:profile-unity-session', { detail: sess }));
+          } catch(e) {}
+          return openFullscreenAd({
+            mode: 'rewarded',
+            placementId: 'BP_Rewarded_iOS',
+            profileId: sess.profileId,
+            reason: 'profile-creator-10m'
+          });
+        },
+        showRewarded: function(opts) {
+          return openFullscreenAd(Object.assign({}, opts || {}, { mode: 'rewarded', placementId: 'BP_Rewarded_iOS' }));
+        },
+        showInterstitial: function(opts) {
+          return openFullscreenAd(Object.assign({}, opts || {}, { mode: 'interstitial', placementId: 'BP_Interstitial_iOS' }));
+        },
+        showBanner: function() { return this._notifyNative('showBanner', 'BP_Banner_iOS'); }
+      };
+    })();
+  </script>
+
+  <!-- Persistent Global Spin World Reward Wheel -->
+  <script>
+    (function() {
+      var COINS_KEY = 'nw_fun_coins';
+      var XP_KEY = 'nw_total_virtual_xp';
+      var STATS_KEY = 'nw_spin_world_stats_v1';
+      var SEGMENTS = [
+        { label: '+5 Coins', short: '+5', sub: 'COINS', type: 'coins', value: 5, color: '#dc2626' },
+        { label: '+10 Coins', short: '+10', sub: 'COINS', type: 'coins', value: 10, color: '#2563eb' },
+        { label: '+50 XP', short: '+50', sub: 'XP', type: 'xp', value: 50, color: '#059669' },
+        { label: '+15 Coins', short: '+15', sub: 'COINS', type: 'coins', value: 15, color: '#7c3aed' },
+        { label: '+25 Coins', short: '+25', sub: 'COINS', type: 'coins', value: 25, color: '#d97706' },
+        { label: '+100 XP', short: '+100', sub: 'XP', type: 'xp', value: 100, color: '#0891b2' },
+        { label: '+30 Coins', short: '+30', sub: 'COINS', type: 'coins', value: 30, color: '#be185d' },
+        { label: 'JACKPOT +50 Coins', short: '+50', sub: 'JACKPOT', type: 'coins', value: 50, color: '#ca8a04' }
+      ];
+      var sliceDeg = 360 / SEGMENTS.length;
+      var wheelAngle = 0;
+      var busy = false;
+      var modalEl = null;
+      var wheelSvg = null;
+      var statusEl = null;
+      var ctaBtn = null;
+
+      function readNum(key, fallback) {
+        try {
+          var v = parseInt(localStorage.getItem(key) || String(fallback), 10);
+          return isFinite(v) && v >= 0 ? v : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      function getStats() {
+        var extra = { totalSpins: 0, lastPrize: '' };
+        try {
+          var raw = JSON.parse(localStorage.getItem(STATS_KEY) || 'null');
+          if (raw && typeof raw === 'object') {
+            extra.totalSpins = Number(raw.totalSpins) || 0;
+            extra.lastPrize = String(raw.lastPrize || '');
+          }
+        } catch (e) {}
+        return {
+          coins: readNum(COINS_KEY, 100),
+          xp: readNum(XP_KEY, 0),
+          totalSpins: extra.totalSpins,
+          lastPrize: extra.lastPrize
+        };
+      }
+
+      function buildMiniWheelSvg() {
+        var cx = 50, cy = 50, r = 46;
+        var out = '<svg class="nw-sw-mini" viewBox="0 0 100 100" aria-hidden="true">';
+        for (var i = 0; i < SEGMENTS.length; i++) {
+          var a1 = (i * sliceDeg - 90) * Math.PI / 180;
+          var a2 = ((i + 1) * sliceDeg - 90) * Math.PI / 180;
+          var x1 = cx + r * Math.cos(a1);
+          var y1 = cy + r * Math.sin(a1);
+          var x2 = cx + r * Math.cos(a2);
+          var y2 = cy + r * Math.sin(a2);
+          out += '<path d="M' + cx + ',' + cy + ' L' + x1.toFixed(1) + ',' + y1.toFixed(1) + ' A' + r + ',' + r + ' 0 0,1 ' + x2.toFixed(1) + ',' + y2.toFixed(1) + ' Z" fill="' + SEGMENTS[i].color + '" stroke="#fef3c7" stroke-width="2"/>';
+        }
+        out += '<circle cx="50" cy="50" r="13" fill="#fbbf24" stroke="#0f172a" stroke-width="3"/></svg>';
+        return out;
+      }
+
+      function buildMainWheelSvg(svgId) {
+        var cx = 150, cy = 150, r = 142;
+        var svg = '<svg class="nw-sw-wheel-svg" id="' + (svgId || 'nw-sw-wheel-svg') + '" data-nw-sw-wheel="1" viewBox="0 0 300 300" role="img" aria-label="Spin World Wheel">';
+        for (var i = 0; i < SEGMENTS.length; i++) {
+          var seg = SEGMENTS[i];
+          var startDeg = i * sliceDeg - 90;
+          var endDeg = (i + 1) * sliceDeg - 90;
+          var a1 = startDeg * Math.PI / 180;
+          var a2 = endDeg * Math.PI / 180;
+          var x1 = cx + r * Math.cos(a1);
+          var y1 = cy + r * Math.sin(a1);
+          var x2 = cx + r * Math.cos(a2);
+          var y2 = cy + r * Math.sin(a2);
+          var midDeg = startDeg + sliceDeg / 2;
+          var midRad = midDeg * Math.PI / 180;
+          var tx = cx + 96 * Math.cos(midRad);
+          var ty = cy + 96 * Math.sin(midRad);
+          svg += '<path d="M' + cx + ',' + cy + ' L' + x1.toFixed(2) + ',' + y1.toFixed(2) + ' A' + r + ',' + r + ' 0 0,1 ' + x2.toFixed(2) + ',' + y2.toFixed(2) + ' Z" fill="' + seg.color + '" stroke="#fef3c7" stroke-width="2.5"/>';
+          svg += '<g transform="translate(' + tx.toFixed(2) + ',' + ty.toFixed(2) + ') rotate(' + (midDeg + 90).toFixed(2) + ')">';
+          svg += '<text x="0" y="-2" text-anchor="middle" fill="#ffffff" font-size="18" font-weight="900" font-family="system-ui,sans-serif">' + seg.short + '</text>';
+          svg += '<text x="0" y="13" text-anchor="middle" fill="#fef08a" font-size="9" font-weight="800" font-family="system-ui,sans-serif">' + seg.sub + '</text>';
+          svg += '</g>';
+        }
+        for (var d = 0; d < 16; d++) {
+          var da = (d * 22.5) * Math.PI / 180;
+          svg += '<circle cx="' + (cx + 146 * Math.cos(da)).toFixed(1) + '" cy="' + (cy + 146 * Math.sin(da)).toFixed(1) + '" r="3.5" fill="' + (d % 2 === 0 ? '#fffbeb' : '#fbbf24') + '"/>';
+        }
+        svg += '<circle cx="150" cy="150" r="30" fill="#0f172a" stroke="#fbbf24" stroke-width="5"/>';
+        svg += '<text x="150" y="147" text-anchor="middle" fill="#fbbf24" font-size="10" font-weight="900" font-family="system-ui,sans-serif">SPIN</text>';
+        svg += '<text x="150" y="159" text-anchor="middle" fill="#fef3c7" font-size="8" font-weight="800" font-family="system-ui,sans-serif">WORLD</text>';
+        svg += '</svg>';
+        return svg;
+      }
+
+      function refreshStats() {
+        var s = getStats();
+        Array.prototype.forEach.call(document.querySelectorAll('[data-nw-sw-coins]'), function(el) { el.textContent = String(s.coins); });
+        Array.prototype.forEach.call(document.querySelectorAll('[data-nw-sw-xp]'), function(el) { el.textContent = String(s.xp); });
+        Array.prototype.forEach.call(document.querySelectorAll('[data-nw-sw-spins]'), function(el) { el.textContent = String(s.totalSpins); });
+      }
+
+      function setStatus(text, color) {
+        Array.prototype.forEach.call(document.querySelectorAll('[data-nw-sw-status]'), function(el) {
+          el.textContent = text;
+          el.style.color = color || '#e2e8f0';
+        });
+      }
+
+      function setCtaState(disabled, text) {
+        Array.prototype.forEach.call(document.querySelectorAll('[data-nw-sw-cta]'), function(el) {
+          el.disabled = !!disabled;
+          if (text) el.textContent = text;
+        });
+      }
+
+      function rotateWheels(deg) {
+        Array.prototype.forEach.call(document.querySelectorAll('[data-nw-sw-wheel]'), function(el) {
+          el.style.transform = 'rotate(' + deg + 'deg)';
+        });
+      }
+
+      function readActiveProfile() {
+        try {
+          var r = JSON.parse(localStorage.getItem('nw_subscriber') || 'null');
+          return (r && r.email && r.name) ? r : null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function refreshProfileBadge() {
+        var p = readActiveProfile();
+        var label;
+        if (p) {
+          var isHost = p.role === 'host';
+          var shortName = String(p.name || '').trim().split(/\s+/)[0] || (isHost ? 'Host' : 'Member');
+          label = (isHost ? '🎙️ Host: ' : '👤 Member: ') + shortName + ' (Manage)';
+        } else {
+          label = '👤 Host / Member Profile';
+        }
+        Array.prototype.forEach.call(document.querySelectorAll('[data-nw-wp-profile]'), function(btn) {
+          btn.textContent = label;
+        });
+      }
+
+      function openWritePost(mode) {
+        var targetMode = mode === 'profile' ? 'profile' : 'post';
+        window.__nwPendingWritePost = targetMode;
+        try {
+          window.dispatchEvent(new CustomEvent('nw:open-write-post', { detail: { mode: targetMode } }));
+        } catch (e) {}
+      }
+
+      function mountInline(targetEl) {
+        if (!targetEl) return;
+        targetEl.innerHTML =
+          '<section class="nw-sw-inline-card" data-nw-spin-world="inline-full" aria-label="Spin World Reward Wheel">' +
+            '<div class="nw-sw-inline-layout">' +
+              '<div class="nw-sw-inline-wheel-col">' +
+                '<div class="nw-sw-inline-stage">' +
+                  '<div class="nw-sw-pointer" aria-hidden="true"></div>' +
+                  buildMainWheelSvg('nw-sw-inline-wheel-svg') +
+                '</div>' +
+              '</div>' +
+              '<div class="nw-sw-inline-info-col">' +
+                '<div class="nw-sw-inline-head">' +
+                  '<div>' +
+                    '<div class="nw-sw-inline-title">Spin World</div>' +
+                    '<div class="nw-sw-inline-sub">Full-mode reward wheel — minimum 30s fullscreen video required per spin</div>' +
+                  '</div>' +
+                  '<span class="nw-sw-live-pill">LIVE</span>' +
+                '</div>' +
+                '<div class="nw-sw-grid">' +
+                  '<div class="nw-sw-tile"><div class="nw-sw-tile-val" data-nw-sw-coins="1">100</div><div class="nw-sw-tile-lbl">Fun Coins</div></div>' +
+                  '<div class="nw-sw-tile"><div class="nw-sw-tile-val" data-nw-sw-xp="1">0</div><div class="nw-sw-tile-lbl">Virtual XP</div></div>' +
+                  '<div class="nw-sw-tile"><div class="nw-sw-tile-val" data-nw-sw-spins="1">0</div><div class="nw-sw-tile-lbl">Total Spins</div></div>' +
+                '</div>' +
+                '<div class="nw-sw-status" data-nw-sw-status="1">Tap below and watch a full 30s+ fullscreen video to spin. Skipping early gives 0 reward and no spin. (User cap ≤5%)</div>' +
+                '<button type="button" class="nw-sw-cta" data-nw-sw-cta="1">▶ Watch 30s Fullscreen Video &amp; Spin</button>' +
+              '</div>' +
+            '</div>' +
+          '</section>' +
+          '<section class="nw-wp-inline-card" data-nw-write-post="inline-full" aria-label="Write a Post and Host or Member Profile">' +
+            '<div class="nw-wp-inline-head">' +
+              '<span class="nw-wp-inline-title">✍️ Write a Post</span>' +
+              '<span class="nw-wp-inline-sub">Create your profile As a Host or As a Member</span>' +
+            '</div>' +
+            '<div class="nw-wp-inline-actions">' +
+              '<button type="button" class="nw-wp-btn" id="nw-wp-inline-write-btn">✍️ Write a Post</button>' +
+              '<button type="button" class="nw-wp-prof-btn" id="nw-wp-inline-prof-btn" data-nw-wp-profile="1">👤 Host / Member Profile</button>' +
+            '</div>' +
+          '</section>';
+
+        var inlineCta = targetEl.querySelector('[data-nw-sw-cta]');
+        if (inlineCta) inlineCta.addEventListener('click', handleWatchAndSpin);
+        var wBtn = targetEl.querySelector('#nw-wp-inline-write-btn');
+        var pBtn = targetEl.querySelector('#nw-wp-inline-prof-btn');
+        if (wBtn) wBtn.addEventListener('click', function() { openWritePost('post'); });
+        if (pBtn) pBtn.addEventListener('click', function() { openWritePost('profile'); });
+        rotateWheels(wheelAngle);
+        refreshStats();
+        refreshProfileBadge();
+      }
+
+      window.NewsWorldWritePost = {
+        open: function() { openWritePost('post'); },
+        openProfile: function() { openWritePost('profile'); },
+        refreshProfile: refreshProfileBadge
+      };
+      window.addEventListener('nw:profile-updated', refreshProfileBadge);
+      window.addEventListener('storage', refreshProfileBadge);
+
+      function ensureModal() {
+        if (modalEl) return modalEl;
+        modalEl = document.createElement('div');
+        modalEl.id = 'nw-spin-world-modal';
+        modalEl.setAttribute('role', 'dialog');
+        modalEl.setAttribute('aria-modal', 'true');
+        modalEl.setAttribute('aria-label', 'Spin World');
+        modalEl.innerHTML =
+          '<div class="nw-sw-card">' +
+            '<div class="nw-sw-head">' +
+              '<div>' +
+                '<div style="font-size:18px;font-weight:900;color:#fef3c7;line-height:1.15;">Spin World</div>' +
+                '<div style="font-size:11px;color:#fde68a;margin-top:2px;">Reward wheel — minimum 30s fullscreen video required per spin</div>' +
+              '</div>' +
+              '<button type="button" class="nw-sw-close" id="nw-sw-close-btn" aria-label="Close Spin World">✕</button>' +
+            '</div>' +
+            '<div class="nw-sw-wheel-stage">' +
+              '<div class="nw-sw-pointer" aria-hidden="true"></div>' +
+              buildMainWheelSvg('nw-sw-wheel-svg') +
+            '</div>' +
+            '<div class="nw-sw-grid">' +
+              '<div class="nw-sw-tile"><div class="nw-sw-tile-val" data-nw-sw-coins="1">100</div><div class="nw-sw-tile-lbl">Fun Coins</div></div>' +
+              '<div class="nw-sw-tile"><div class="nw-sw-tile-val" data-nw-sw-xp="1">0</div><div class="nw-sw-tile-lbl">Virtual XP</div></div>' +
+              '<div class="nw-sw-tile"><div class="nw-sw-tile-val" data-nw-sw-spins="1">0</div><div class="nw-sw-tile-lbl">Total Spins</div></div>' +
+            '</div>' +
+            '<div class="nw-sw-status" data-nw-sw-status="1">Tap below and watch a full 30s+ fullscreen video to spin. Skipping early gives 0 reward and no spin. (Fun Coins / XP · ≤5% Cap)</div>' +
+            '<button type="button" class="nw-sw-cta" data-nw-sw-cta="1">▶ Watch 30s Fullscreen Video &amp; Spin</button>' +
+          '</div>';
+        document.body.appendChild(modalEl);
+        wheelSvg = modalEl.querySelector('#nw-sw-wheel-svg');
+        statusEl = modalEl.querySelector('[data-nw-sw-status]');
+        ctaBtn = modalEl.querySelector('[data-nw-sw-cta]');
+        var closeBtn = modalEl.querySelector('#nw-sw-close-btn');
+        if (closeBtn) closeBtn.addEventListener('click', closeModal);
+        modalEl.addEventListener('click', function(ev) {
+          if (ev.target === modalEl && !busy) closeModal();
+        });
+        if (ctaBtn) ctaBtn.addEventListener('click', handleWatchAndSpin);
+        rotateWheels(wheelAngle);
+        refreshStats();
+        return modalEl;
+      }
+
+      function openModal() {
+        var inline = document.getElementById('nw-inline-spin-write-anchor');
+        if (inline && inline.children.length > 0 && typeof inline.scrollIntoView === 'function') {
+          inline.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
+        ensureModal();
+        refreshStats();
+        modalEl.classList.add('nw-sw-open');
+      }
+
+      function closeModal() {
+        if (busy || !modalEl) return;
+        modalEl.classList.remove('nw-sw-open');
+      }
+
+      function creditPrize(seg) {
+        var coins = readNum(COINS_KEY, 100);
+        var xp = readNum(XP_KEY, 0);
+        var coinsGain = seg.type === 'coins' ? seg.value : 0;
+        var xpGain = seg.type === 'xp' ? seg.value : 0;
+        coins += coinsGain;
+        xp += xpGain;
+        var prev = getStats();
+        var nextStats = {
+          totalSpins: prev.totalSpins + 1,
+          lastPrize: seg.label,
+          lastSpinAt: new Date().toISOString()
+        };
+        try {
+          localStorage.setItem(COINS_KEY, String(coins));
+          localStorage.setItem(XP_KEY, String(xp));
+          localStorage.setItem(STATS_KEY, JSON.stringify(nextStats));
+        } catch (e) {}
+        try {
+          window.dispatchEvent(new CustomEvent('nw:unity-reward-granted', {
+            detail: { source: 'spin-world', coinsGain: coinsGain, xpGain: xpGain, prize: seg.label, wallet: { coins: coins, xp: xp } }
+          }));
+        } catch (e) {}
+        refreshStats();
+        return { coins: coins, xp: xp, coinsGain: coinsGain, xpGain: xpGain, totalSpins: nextStats.totalSpins };
+      }
+
+      function handleWatchAndSpin() {
+        if (busy) return;
+        if (!window.NewsWorldUnityAds || typeof window.NewsWorldUnityAds.showRewarded !== 'function') {
+          setStatus('Video player is still loading. Please try again in a moment.', '#fca5a5');
+          return;
+        }
+        busy = true;
+        setCtaState(true, 'Playing 30s+ fullscreen video…');
+        setStatus('Watch the full 30s+ fullscreen video to unlock your spin…', '#fde68a');
+
+        window.NewsWorldUnityAds.showRewarded({
+          reason: 'spin-world-30s',
+          minDurationSec: 30,
+          maxDurationSec: 60
+        }).then(function(res) {
+          if (!res || !res.granted) {
+            busy = false;
+            setCtaState(false, '▶ Watch 30s Fullscreen Video & Spin');
+            setStatus('Video was skipped — no spin awarded and 0 reward granted. Please try again.', '#fca5a5');
+            return;
+          }
+
+          var idx = Math.floor(Math.random() * SEGMENTS.length);
+          var winSeg = SEGMENTS[idx];
+          var desiredMod = (360 - (idx * sliceDeg + sliceDeg / 2)) % 360;
+          var currentMod = ((wheelAngle % 360) + 360) % 360;
+          var delta = (desiredMod - currentMod + 360) % 360;
+          wheelAngle += 360 * 6 + delta;
+
+          setCtaState(true, 'Spinning wheel…');
+          setStatus('Video complete! Spin World is selecting your prize…', '#86efac');
+          rotateWheels(wheelAngle);
+
+          window.setTimeout(function() {
+            var updated = creditPrize(winSeg);
+            busy = false;
+            setCtaState(false, '▶ Watch 30s Video & Spin Again');
+            setStatus('Congratulations! You won: ' + winSeg.label + ' (Total Coins: ' + updated.coins + ' · XP: ' + updated.xp + ')', '#34d399');
+          }, 4300);
+        }).catch(function() {
+          busy = false;
+          setCtaState(false, '▶ Watch 30s Fullscreen Video & Spin');
+          setStatus('Could not load video — please try again.', '#fca5a5');
+        });
+      }
+
+      window.NewsWorldSpinWorld = {
+        mountInline: mountInline,
+        open: openModal,
+        close: closeModal,
+        getStats: getStats,
+        refresh: refreshStats
+      };
+
+      window.addEventListener('nw:unity-reward-granted', refreshStats);
+      window.addEventListener('storage', refreshStats);
+      // If React already rendered the anchor before this inline script finished parsing, mount immediately.
+      var existingAnchor = document.getElementById('nw-inline-spin-write-anchor');
+      if (existingAnchor && existingAnchor.children.length === 0) {
+        mountInline(existingAnchor);
+      }
+    })();
+  </script>
 </body>
 </html>

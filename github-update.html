@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>News World | 1-Click GitHub Repository Update Portal</title>
+  <title>ALL NEWS WORLD | GitHub Update Portal (mnadeemking@icloud.com)</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -24,45 +24,54 @@
     .step { background: #020617; border: 1px solid #1e293b; border-radius: 12px; padding: 14px; font-size: 13px; color: #cbd5e1; }
     .step strong { color: #fbbf24; display: block; margin-bottom: 4px; }
     .actions { display: flex; flex-wrap: wrap; gap: 12px; }
-    .btn { flex: 1; min-width: 220px; padding: 12px 18px; border-radius: 12px; border: 0; color: #fff; font-weight: 800; font-size: 13px; text-decoration: none; text-align: center; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+    .btn { flex: 1; min-width: 200px; padding: 12px 18px; border-radius: 12px; border: 0; color: #fff; font-weight: 800; font-size: 13px; text-decoration: none; text-align: center; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
     .btn-green { background: #059669; }
     .btn-blue { background: #2563eb; }
     .btn-purple { background: #7e22ce; }
-    textarea { width: 100%; height: 320px; background: #020617; border: 1px solid #1e293b; border-radius: 12px; padding: 12px; color: #34d399; font-family: monospace; font-size: 12px; }
+    .btn-amber { background: #d97706; }
+    input.repo-input { width: 100%; background: #020617; border: 1px solid #334155; border-radius: 10px; padding: 10px 12px; color: #38bdf8; font-family: monospace; font-size: 13px; margin-top: 6px; }
+    pre.cmd { background: #020617; border: 1px solid #1e293b; border-radius: 10px; padding: 12px; color: #a7f3d0; font-family: monospace; font-size: 12px; overflow-x: auto; margin: 10px 0 0; }
+    textarea { width: 100%; height: 280px; background: #020617; border: 1px solid #1e293b; border-radius: 12px; padding: 12px; color: #34d399; font-family: monospace; font-size: 12px; }
   </style>
 </head>
 <body>
   <div class="wrap">
     <div class="card hero">
       <div>
-        <span class="badge">Official Update Guide</span>
-        <h1>News World: GitHub Repository (GameWorld-cyber/newsworld) Update Portal</h1>
-        <p class="sub">CEO Muhammad Nadeem Faisal | Verified AdSense ID: <strong style="color:#34d399;font-family:monospace;">ca-pub-7273606592988187</strong></p>
+        <span class="badge">GitHub Pages &amp; Firebase Sync Portal</span>
+        <h1>ALL NEWS WORLD — GitHub Setup (mnadeemking@icloud.com)</h1>
+        <p class="sub">CEO Muhammad Nadeem Faisal | Admin: <strong style="color:#fbbf24;font-family:monospace;">mnadeemking@icloud.com</strong> | Status: <strong style="color:#34d399;font-family:monospace;">Active Ads &amp; 40 Live Games</strong></p>
       </div>
-      <a href="https://github.com/GameWorld-cyber/newsworld/edit/main/index.html" target="_blank" rel="noopener noreferrer" class="btn btn-green" style="flex:0 0 auto;">
-        Edit index.html on GitHub ↗
+      <a id="editLink" href="https://github.com/GameWorld-cyber/newsworld.1/edit/main/index.html" target="_blank" rel="noopener noreferrer" class="btn btn-green" style="flex:0 0 auto;">
+        Open GitHub Repo ↗
       </a>
     </div>
 
     <div class="card">
-      <h2 style="margin:0 0 8px;font-size:17px;">Deploy Your Latest News World Build in 3 Steps:</h2>
+      <label style="font-size:12px;font-weight:700;color:#cbd5e1;display:block;">
+        Your GitHub Repository (username/repo):
+        <input id="repoField" class="repo-input" type="text" value="GameWorld-cyber/newsworld.1" placeholder="username/newsworld.1">
+      </label>
       <div class="grid">
-        <div class="step"><strong>Step 1:</strong>Download or copy the latest production <code>index.html</code> below.</div>
-        <div class="step"><strong>Step 2:</strong>Open <strong>GameWorld-cyber/newsworld</strong> on GitHub and click <code>index.html</code>.</div>
-        <div class="step"><strong>Step 3:</strong>Replace with the updated file and click <strong>Commit changes</strong>.</div>
+        <div class="step"><strong>Step 1:</strong>Download <code>newsworld-github.zip</code> (contains <strong>only ONE root <code>index.html</code></strong>, <code>404.html</code>, <code>CNAME</code>, <code>.nojekyll</code> &amp; full <code>assets/</code>) and extract keeping all folders.</div>
+        <div class="step"><strong>Step 2:</strong>Remove old broken files in the repo root (especially the old <code>index.html</code>), then upload/push all extracted files &amp; folders directly to the root of <code>main</code>.</div>
+        <div class="step"><strong>Step 3:</strong>In GitHub Repo → <strong>Settings → Pages</strong> choose <strong>Branch: main / (root)</strong> (or <strong>GitHub Actions</strong>), set Custom domain <strong>newsworld.life</strong>, and enable <strong>Enforce HTTPS</strong>.</div>
       </div>
       <div class="actions">
-        <a href="/index-github.html" download="index.html" class="btn btn-blue">Download index.html</a>
-        <a href="https://github.com/GameWorld-cyber/newsworld/upload/main" target="_blank" rel="noopener noreferrer" class="btn btn-purple">Upload Directly to GitHub ↗</a>
+        <a href="/api/download/full" download="newsworld-full-complete.zip" class="btn btn-purple">Download Full Complete ZIP (24.5 MB)</a>
+        <a href="/api/download/github" download="newsworld-github.zip" class="btn btn-amber">Download GitHub Live ZIP (4.1 MB)</a>
+        <a href="/index.html" download="index.html" class="btn btn-blue">Download index.html</a>
+        <a id="uploadLink" href="https://github.com/GameWorld-cyber/newsworld.1/upload/main" target="_blank" rel="noopener noreferrer" class="btn btn-green">Upload to GitHub ↗</a>
         <button id="copyBtn" onclick="copyFullCode()" class="btn btn-green" style="flex:0 0 auto;">
-          <span id="copyText">Copy Code</span>
+          <span id="copyText">Copy index.html</span>
         </button>
       </div>
+      <pre id="gitCmds" class="cmd"></pre>
     </div>
 
     <div class="card">
       <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:8px;color:#94a3b8;">
-        <strong>Code Preview (index.html for GameWorld-cyber/newsworld)</strong>
+        <strong>Code Preview (index.html)</strong>
         <span>UTF-8 • Valid HTML5</span>
       </div>
       <textarea id="codeArea" readonly></textarea>
@@ -70,7 +79,28 @@
   </div>
 
   <script>
-    fetch('/index-github.html')
+    var repoInput = document.getElementById('repoField');
+    try {
+      var savedRepo = localStorage.getItem('nw_github_repo');
+      if (savedRepo) repoInput.value = savedRepo;
+    } catch (e) {}
+
+    function syncRepoLinks() {
+      var repo = (repoInput.value || 'GameWorld-cyber/newsworld.1').trim().replace(/^https?:\/\/github\.com\//i, '').replace(/\.git$/i, '').replace(/^\/+|\/+$/g, '');
+      if (!repo.includes('/')) repo = 'GameWorld-cyber/newsworld.1';
+      try { localStorage.setItem('nw_github_repo', repo); } catch (e) {}
+      document.getElementById('editLink').href = 'https://github.com/' + repo;
+      document.getElementById('uploadLink').href = 'https://github.com/' + repo + '/upload/main';
+      document.getElementById('gitCmds').textContent =
+        'git config user.name "Muhammad Nadeem Faisal"\n' +
+        'git config user.email "mnadeemking@icloud.com"\n' +
+        'git remote set-url origin https://github.com/' + repo + '.git\n' +
+        'git add . && git commit -m "Deploy ALL NEWS WORLD (mnadeemking@icloud.com)" && git push origin main';
+    }
+    repoInput.addEventListener('input', syncRepoLinks);
+    syncRepoLinks();
+
+    fetch('/index.html')
       .then(function(res) { return res.text(); })
       .then(function(data) { document.getElementById('codeArea').value = data; });
 
