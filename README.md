@@ -1,10 +1,12 @@
-# News World (`newsworld.life`) — Zero-Subfolder GitHub Pages Package
+# News World (`newsworld.life`) — Self-Contained GitHub Pages Package
 
-This ZIP is built **100% FLAT (zero subfolders)** so you can upload **ALL files directly from Android Chrome or desktop** straight into GitHub (`github.com/.../upload/main`) without EVER losing an `assets/` or `images/` folder!
+## Guaranteed 1-File Fix for Android Chrome GitHub Uploads
+`index.html` and `404.html` are now **100% self-contained** (all app JavaScript, all 40 games, Spin World, Write a Post, and all CSS styles are bundled directly inside `index.html`).
 
-## Simple 2-Step Live Launch on `newsworld.life`
-1. Extract this ZIP. Every single file sits directly inside one folder (`index.html`, `404.html`, `CNAME`, `.nojekyll`, `index-Bn9DiJaw.js`, `index-BxZV5-yF.css`, `games-zone.js`, `games-zone.css`, `arcade-racer.js`, `arcade-racer.css`, all 18 game cover JPGs, `news-banner.jpg`, `logo.png`, all ad HTML files, sitemaps, `robots.txt`).
-2. Open your GitHub repository -> **Add file -> Upload files** -> **Select ALL files** -> **Commit changes** to `main`.
-3. Wait 60 seconds and open **`https://newsworld.life/`** — the complete website loads immediately!
+Even if Android Chrome's GitHub uploader skips `.js` files, uploading **`index.html` and `404.html`** directly to the root of your `main` branch makes `https://newsworld.life/` load completely with zero missing-script errors.
 
-(Note: Make sure GitHub **Settings -> Pages** uses **Branch: `main` / `(root)`** and Custom domain **`newsworld.life`** with **Enforce HTTPS** checked.)
+## Full Flat-Root Upload (Recommended)
+1. Delete the old broken `index.html` and `404.html` from your GitHub repository root.
+2. Upload the extracted files from this ZIP directly to the root of `main` (zero subfolders required for the site to work).
+   - Game cover images (`.jpg`), ad frames (`ad-*.html`), `CNAME`, `.nojekyll`, `ads.txt`, `sitemap.xml`, `games-sitemap.xml`, and `robots.txt` sit directly at the root.
+3. In **Settings -> Pages**, keep **Deploy from a branch -> `main` -> `/ (root)`** and custom domain **`newsworld.life`**.

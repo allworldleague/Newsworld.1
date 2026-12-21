@@ -1,0 +1,19 @@
+{
+  "network": "Unity Ads",
+  "platform": "iOS",
+  "gameId": "800541415",
+  "organizationCoreId": "18968572876448",
+  "placements": {
+    "rewarded": "BP_Rewarded_iOS",
+    "interstitial": "BP_Interstitial_iOS",
+    "banner": "BP_Banner_iOS"
+  },
+  "rewardedDurationSec": 30,
+  "minRewardedDurationSec": 30,
+  "maxRewardedDurationSec": 60,
+  "profileCreatorVideoWindowSec": 600,
+  "maxUserRevenueShareRate": 0.05,
+  "publisherRevenueShareRate": 0.95,
+  "estimatedGrossPer30sUsd": 0.02,
+  "nativeSdkRequiredForLiveVideo": true
+}

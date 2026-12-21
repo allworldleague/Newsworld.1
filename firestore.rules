@@ -1,0 +1,189 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Zero-Trust Default-Deny Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_.\\-]+$');
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isChiefEditor() {
+      return isSignedIn() &&
+        request.auth.token.email_verified == true &&
+        (
+          request.auth.token.email == 'mnadeemking@icloud.com' ||
+          request.auth.token.email == 'oneworldmovement6@gmail.com' ||
+          request.auth.token.email == 'nadeemfaisal@newsworld.life' ||
+          request.auth.token.email == 'nadeem.faisal@newsworld.life'
+        );
+    }
+
+    function isSmallPayload(maxFields) {
+      return request.resource.data.keys().size() > 0 &&
+        request.resource.data.keys().size() <= maxFields;
+    }
+
+    function isValidSubscriberArticle(articleId) {
+      let data = request.resource.data;
+      return isValidId(articleId) &&
+        articleId.matches('^sub-[a-zA-Z0-9_\\-]+$') &&
+        data.keys().hasAll(['id', 'title', 'summary', 'content', 'category', 'authorId', 'authorName', 'authorRole', 'status', 'isOfficial', 'isBreaking', 'createdAt']) &&
+        data.keys().hasOnly(['id', 'title', 'summary', 'content', 'category', 'location', 'imageUrl', 'imageCaption', 'authorId', 'authorName', 'authorRole', 'authorAvatar', 'tags', 'status', 'isOfficial', 'isBreaking', 'isFeatured', 'isGovernment', 'viewsCount', 'likesCount', 'sharesCount', 'createdAt', 'updatedAt']) &&
+        data.id == articleId &&
+        data.authorId is string && isValidId(data.authorId) &&
+        exists(/databases/$(database)/documents/subscribers/$(data.authorId)) &&
+        data.title is string && data.title.size() >= 3 && data.title.size() <= 300 &&
+        data.summary is string && data.summary.size() <= 1000 &&
+        data.content is string && data.content.size() >= 10 && data.content.size() <= 50000 &&
+        data.category is string && data.category.size() >= 2 && data.category.size() <= 80 &&
+        data.authorName is string && data.authorName.size() >= 2 && data.authorName.size() <= 120 &&
+        data.authorRole == 'Subscribed Contributor' &&
+        data.status == 'published' &&
+        data.isOfficial == false &&
+        data.isBreaking == false &&
+        (!('isGovernment' in data) || data.isGovernment == false) &&
+        (!('isFeatured' in data) || data.isFeatured == false) &&
+        data.createdAt is string && data.createdAt.size() <= 64 &&
+        (!('updatedAt' in data) || (data.updatedAt is string && data.updatedAt.size() <= 64)) &&
+        (!('location' in data) || (data.location is string && data.location.size() <= 120)) &&
+        (!('imageCaption' in data) || (data.imageCaption is string && data.imageCaption.size() <= 200)) &&
+        (!('imageUrl' in data) || (data.imageUrl is string && data.imageUrl.size() <= 250000)) &&
+        (!('authorAvatar' in data) || (data.authorAvatar is string && data.authorAvatar.size() <= 10000)) &&
+        (!('tags' in data) || (data.tags is list && data.tags.size() <= 10 && (data.tags.size() == 0 || data.tags[0] is string))) &&
+        (!('viewsCount' in data) || data.viewsCount == 0) &&
+        (!('likesCount' in data) || data.likesCount == 0) &&
+        (!('sharesCount' in data) || data.sharesCount == 0);
+    }
+
+    // 1. Published Articles: Publicly readable, Chief Editor full write, registered subscribers can create non-official posts
+    match /articles/{articleId} {
+      allow list: if true;
+      allow get: if isValidId(articleId);
+      allow create: if (isChiefEditor() && isValidId(articleId)) || isValidSubscriberArticle(articleId);
+      allow update, delete: if isChiefEditor() && isValidId(articleId);
+    }
+
+    // 2. Live Breaking News Ticker: Publicly readable, strictly writable by Chief Editor
+    match /breaking_news/{newsId} {
+      allow list: if true;
+      allow get: if isValidId(newsId);
+      allow create, update, delete: if isChiefEditor() && isValidId(newsId);
+    }
+
+    // 3. Journalists / Editorial Profiles: Open registration disabled; Chief Editor only
+    match /journalists/{journalistId} {
+      allow list: if isChiefEditor();
+      allow get, create, update, delete: if isChiefEditor() && isValidId(journalistId);
+    }
+
+    // 4. Platform Configs & Site Settings: Publicly readable for site config, strictly writable by Chief Editor
+    match /platform_configs/{configId} {
+      allow list: if true;
+      allow get: if isValidId(configId);
+      allow create, update, delete: if isChiefEditor() && isValidId(configId);
+    }
+
+    match /settings/{settingId} {
+      allow list: if true;
+      allow get: if isValidId(settingId);
+      allow create, update, delete: if isChiefEditor() && isValidId(settingId);
+    }
+
+    // 5. Contact Inquiries, Official Mail & Reader Subscriptions (PII isolated: bounded write-only submit, read/manage Chief Editor only)
+    match /official_emails/{msgId} {
+      allow create: if isValidId(msgId) && isSmallPayload(15);
+      allow list: if isChiefEditor();
+      allow get, update, delete: if isChiefEditor() && isValidId(msgId);
+    }
+
+    match /contact_inquiries/{inquiryId} {
+      allow create: if isValidId(inquiryId) && isSmallPayload(15);
+      allow list: if isChiefEditor();
+      allow get, update, delete: if isChiefEditor() && isValidId(inquiryId);
+    }
+
+    match /subscribers/{subscriberId} {
+      allow create: if isValidId(subscriberId) && isSmallPayload(12);
+      allow list: if isChiefEditor();
+      allow get, update, delete: if isChiefEditor() && isValidId(subscriberId);
+    }
+
+    // 6. Internal Audit & Notification Logs: Chief Editor only
+    match /email_dispatches/{dispatchId} {
+      allow list: if isChiefEditor();
+      allow get, create, update, delete: if isChiefEditor() && isValidId(dispatchId);
+    }
+
+    match /admin_notifications/{notifId} {
+      allow list: if isChiefEditor();
+      allow get, create, update, delete: if isChiefEditor() && isValidId(notifId);
+    }
+
+    match /editor_notifications/{notifId} {
+      allow list: if isChiefEditor();
+      allow get, create, update, delete: if isChiefEditor() && isValidId(notifId);
+    }
+
+    match /subscriber_dispatches/{dispId} {
+      allow list: if isChiefEditor();
+      allow get, create, update, delete: if isChiefEditor() && isValidId(dispId);
+    }
+
+    match /creator_notifications/{notifId} {
+      allow list: if isChiefEditor();
+      allow get, create, update, delete: if isChiefEditor() && isValidId(notifId);
+    }
+
+    // 7. Directory & Portal Collections: Publicly readable, Chief Editor managed
+    match /online_teachers/{teacherId} {
+      allow list: if true;
+      allow get: if isValidId(teacherId);
+      allow create, update, delete: if isChiefEditor() && isValidId(teacherId);
+    }
+
+    match /connected_institutions/{instId} {
+      allow list: if true;
+      allow get: if isValidId(instId);
+      allow create, update, delete: if isChiefEditor() && isValidId(instId);
+    }
+
+    match /booking_partners/{partnerId} {
+      allow list: if true;
+      allow get: if isValidId(partnerId);
+      allow create, update, delete: if isChiefEditor() && isValidId(partnerId);
+    }
+
+    match /education_bookings/{bookingId} {
+      allow create: if isValidId(bookingId) && isSmallPayload(15);
+      allow list: if isChiefEditor();
+      allow get, update, delete: if isChiefEditor() && isValidId(bookingId);
+    }
+
+    match /booking_partner_clicks/{clickId} {
+      allow create: if isValidId(clickId) && isSmallPayload(10);
+      allow list: if isChiefEditor();
+      allow get, update, delete: if isChiefEditor() && isValidId(clickId);
+    }
+
+    // 8. Earnings Ledger: Chief Editor only
+    match /earnings/{earningId} {
+      allow list: if isChiefEditor();
+      allow get, create, update, delete: if isChiefEditor() && isValidId(earningId);
+    }
+
+    // 9. Connection Health Check (read-only)
+    match /test/{docId} {
+      allow list: if true;
+      allow get: if isValidId(docId);
+      allow create, update, delete: if isChiefEditor() && isValidId(docId);
+    }
+  }
+}
