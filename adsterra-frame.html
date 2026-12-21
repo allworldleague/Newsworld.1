@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="origin-when-cross-origin">
+  <link rel="preconnect" href="https://bicea.org" crossorigin>
+  <link rel="dns-prefetch" href="//bicea.org">
+  <link rel="preconnect" href="https://www.highperformanceformat.com" crossorigin>
+  <link rel="dns-prefetch" href="//www.highperformanceformat.com">
+  <style>
+    html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:transparent;display:flex;align-items:center;justify-content:center;opacity:1;}
+    #nw-bkp-frame{border:0;background:transparent;display:block;}
+  </style>
+</head>
+<body>
+  <script>
+    (function () {
+      var p = new URLSearchParams(window.location.search || "");
+      var key = (p.get("key") || "").replace(/[^a-zA-Z0-9]/g, "");
+      var w = parseInt(p.get("w") || "320", 10) || 320;
+      var h = parseInt(p.get("h") || "50", 10) || 50;
+      if (!key) return;
+      window.atOptions = { key: key, format: "iframe", height: h, width: w, params: {} };
+      window.nwLoadBackupAd = function () {
+        if (window.__nwBkp) return;
+        window.__nwBkp = true;
+        var bf = document.createElement("iframe");
+        bf.id = "nw-bkp-frame";
+        bf.width = String(w);
+        bf.height = String(h);
+        bf.style.width = w + "px";
+        bf.style.height = h + "px";
+        bf.style.maxWidth = "100%";
+        bf.setAttribute("scrolling", "no");
+        bf.setAttribute("frameborder", "0");
+        bf.setAttribute("referrerpolicy", "origin-when-cross-origin");
+        bf.srcdoc = "<!doctype html><html><head><meta charset=\"utf-8\"><meta name=\"referrer\" content=\"origin-when-cross-origin\"><style>html,body{margin:0;padding:0;overflow:hidden;background:transparent;display:flex;align-items:center;justify-content:center;}</style></head><body><scr" + "ipt>window.atOptions={key:\"" + key + "\",format:\"iframe\",height:" + h + ",width:" + w + ",params:{}}</scr" + "ipt><scr" + "ipt data-cfasync=\"false\" src=\"https://www.highperformanceformat.com/" + key + "/invoke.js\"></scr" + "ipt></body></html>";
+        document.body.appendChild(bf);
+      };
+      document.write("<scr" + "ipt data-cfasync=\"false\" src=\"https://bicea.org/22/" + key + "\" onerror=\"nwLoadBackupAd()\"></scr" + "ipt>");
+    })();
+  </script>
+</body>
+</html>

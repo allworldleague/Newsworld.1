@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="origin-when-cross-origin">
+  <link rel="preconnect" href="https://bicea.org" crossorigin>
+  <link rel="dns-prefetch" href="//bicea.org">
+  <style>
+    html,body{margin:0;padding:0;width:100%;background:transparent;overflow-x:hidden;opacity:1;}
+  </style>
+</head>
+<body>
+  <div id="container-0fa70ecd4201bb85dee7e4eef254e391"></div>
+  <script async fetchpriority="high" data-cfasync="false" src="https://bicea.org/21/0fa70ecd4201bb85dee7e4eef254e391"></script>
+  <script>
+    (function () {
+      var p = new URLSearchParams(window.location.search || "");
+      var fid = p.get("fid") || "";
+      var lastH = 0;
+      function notify() {
+        try {
+          var h = Math.max(document.body.scrollHeight || 0, document.documentElement.scrollHeight || 0);
+          if (h > 40 && Math.abs(h - lastH) > 4) {
+            lastH = h;
+            window.parent.postMessage({ type: "nw-adsterra-native-height", fid: fid, height: h }, "*");
+          }
+        } catch (e) {}
+      }
+      if ("ResizeObserver" in window) {
+        try { new ResizeObserver(notify).observe(document.body); } catch (e) {}
+      }
+      setTimeout(notify, 400);
+      setTimeout(notify, 1500);
+    })();
+  </script>
+</body>
+</html>

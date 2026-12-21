@@ -1,0 +1,32 @@
+# ==============================================================================
+# Enterprise Robots.txt for News World - https://newsworld.life
+# CEO Muhammad Nadeem Faisal
+# Search Engine & Google News Directives
+# ==============================================================================
+
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api/private
+
+# ------------------------------------------------------------------------------
+# Google Search & Google News
+# ------------------------------------------------------------------------------
+User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-News
+Allow: /
+
+User-agent: Mediapartners-Google
+Allow: /
+
+User-agent: AdsBot-Google
+Allow: /
+
+# ------------------------------------------------------------------------------
+# Verified XML Sitemaps & RSS Feed
+# ------------------------------------------------------------------------------
+Sitemap: https://newsworld.life/sitemap.xml
+Sitemap: https://newsworld.life/news-sitemap.xml
+Sitemap: https://newsworld.life/rss.xml

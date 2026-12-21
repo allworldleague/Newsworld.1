@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>News World | 1-Click GitHub Repository Update Portal</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px;
+      min-height: 100vh;
+      background: #020617;
+      color: #f1f5f9;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .wrap { max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+    .card { background: #0f172a; border: 1px solid #1e293b; border-radius: 16px; padding: 22px; }
+    .hero { background: linear-gradient(135deg, #450a0a, #0f172a); border-color: rgba(239, 68, 68, 0.35); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    .badge { display: inline-block; background: #dc2626; color: #fff; font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 999px; text-transform: uppercase; }
+    h1 { font-size: 22px; margin: 10px 0 6px; color: #fff; }
+    .sub { font-size: 13px; color: #cbd5e1; margin: 0; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 16px 0; }
+    .step { background: #020617; border: 1px solid #1e293b; border-radius: 12px; padding: 14px; font-size: 13px; color: #cbd5e1; }
+    .step strong { color: #fbbf24; display: block; margin-bottom: 4px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn { flex: 1; min-width: 220px; padding: 12px 18px; border-radius: 12px; border: 0; color: #fff; font-weight: 800; font-size: 13px; text-decoration: none; text-align: center; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+    .btn-green { background: #059669; }
+    .btn-blue { background: #2563eb; }
+    .btn-purple { background: #7e22ce; }
+    textarea { width: 100%; height: 320px; background: #020617; border: 1px solid #1e293b; border-radius: 12px; padding: 12px; color: #34d399; font-family: monospace; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card hero">
+      <div>
+        <span class="badge">Official Update Guide</span>
+        <h1>News World: GitHub Repository (GameWorld-cyber/newsworld) Update Portal</h1>
+        <p class="sub">CEO Muhammad Nadeem Faisal | Verified AdSense ID: <strong style="color:#34d399;font-family:monospace;">ca-pub-7273606592988187</strong></p>
+      </div>
+      <a href="https://github.com/GameWorld-cyber/newsworld/edit/main/index.html" target="_blank" rel="noopener noreferrer" class="btn btn-green" style="flex:0 0 auto;">
+        Edit index.html on GitHub ↗
+      </a>
+    </div>
+
+    <div class="card">
+      <h2 style="margin:0 0 8px;font-size:17px;">Deploy Your Latest News World Build in 3 Steps:</h2>
+      <div class="grid">
+        <div class="step"><strong>Step 1:</strong>Download or copy the latest production <code>index.html</code> below.</div>
+        <div class="step"><strong>Step 2:</strong>Open <strong>GameWorld-cyber/newsworld</strong> on GitHub and click <code>index.html</code>.</div>
+        <div class="step"><strong>Step 3:</strong>Replace with the updated file and click <strong>Commit changes</strong>.</div>
+      </div>
+      <div class="actions">
+        <a href="/index-github.html" download="index.html" class="btn btn-blue">Download index.html</a>
+        <a href="https://github.com/GameWorld-cyber/newsworld/upload/main" target="_blank" rel="noopener noreferrer" class="btn btn-purple">Upload Directly to GitHub ↗</a>
+        <button id="copyBtn" onclick="copyFullCode()" class="btn btn-green" style="flex:0 0 auto;">
+          <span id="copyText">Copy Code</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:8px;color:#94a3b8;">
+        <strong>Code Preview (index.html for GameWorld-cyber/newsworld)</strong>
+        <span>UTF-8 • Valid HTML5</span>
+      </div>
+      <textarea id="codeArea" readonly></textarea>
+    </div>
+  </div>
+
+  <script>
+    fetch('/index-github.html')
+      .then(function(res) { return res.text(); })
+      .then(function(data) { document.getElementById('codeArea').value = data; });
+
+    function copyFullCode() {
+      var text = document.getElementById('codeArea').value;
+      if (!text) return;
+      navigator.clipboard.writeText(text).then(function() {
+        document.getElementById('copyText').innerText = 'Copied! Paste in GitHub';
+      }).catch(function() {
+        var area = document.getElementById('codeArea');
+        area.select();
+        document.execCommand('copy');
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"
+     xmlns:content="http://purl.org/rss/1.0/modules/content/"
+     xmlns:dc="http://purl.org/dc/elements/1.1/"
+     xmlns:atom="http://www.w3.org/2005/Atom"
+     xmlns:media="http://search.yahoo.com/mrss/">
+  <channel>
+    <title>News World - Independent Global Journalism &amp; Booking World Network</title>
+    <link>https://newsworld.life</link>
+    <description>Independent international journalism, live social news feed, Education World, and Booking World global travel portal. Google News &amp; Apple News Syndicated Feed. CEO: Muhammad Nadeem Faisal</description>
+    <language>en</language>
+    <lastBuildDate>Thu, 19 Nov 2026 05:14:51 GMT</lastBuildDate>
+    <atom:link href="https://newsworld.life/rss.xml" rel="self" type="application/rss+xml" />
+    <image>
+      <url>https://newsworld.life/logo.png</url>
+      <title>News World</title>
+      <link>https://newsworld.life</link>
+    </image>
+
+  </channel>
+</rss>
